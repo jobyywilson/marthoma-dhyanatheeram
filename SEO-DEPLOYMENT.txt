@@ -1,0 +1,29 @@
+SEO changes for https://marthomadhyanatheeram.com/
+
+Implemented
+- Prerendered existing homepage and leadership page.
+- Per-page titles, descriptions, HTTPS canonical URLs, Open Graph and Twitter cards.
+- Organization/Place, WebSite and WebPage JSON-LD using existing public contact details.
+- robots.txt and sitemap.xml containing the two canonical URLs.
+- Homepage FAQs linking to the existing location section; no new visitor pages.
+- Nine displayed photos converted to WebP (16,667,462 to 2,191,568 bytes).
+- Responsive hero images, smaller logo and 48px favicon.
+- Removed the blocking page loader, preserving prerendered content at first paint.
+- Friendly URL shortcuts: /accommodation/ -> /#facilities-stay, /retreats/ -> /#facilities-gather, /visit/ -> /#location. Both trailing-slash forms are supported. These redirect to the homepage and are not separate indexable pages or sitemap entries.
+- Custom noindex 404 page and Netlify www redirect, asset caching and content-type rules.
+
+Publishing to the existing Netlify site
+1. If Netlify uses this GitHub branch, commit and push these source changes through the existing deployment workflow. The Netlify build command is npm run build; publish directory is build.
+2. For a manual Netlify deployment, upload the contents of build, or the supplied deployment ZIP, to the EXISTING Netlify site's production deploy area. Do not create a new site. netlify.toml applies to Git builds; manual uploads need equivalent redirect/header files included in the build (provided).
+3. After deployment, check /, /leadership/, /robots.txt and /sitemap.xml. Confirm a nonexistent URL returns HTTP 404 and www redirects to the HTTPS non-www domain.
+
+Google account tasks remaining
+- Verify marthomadhyanatheeram.com in Google Search Console using the account's actual DNS TXT record or HTML verification file. No verification token has been fabricated.
+- Submit https://marthomadhyanatheeram.com/sitemap.xml and inspect/request indexing of the main pages.
+- Test the deployed URLs with PageSpeed Insights and Google's Rich Results Test. Structured data does not guarantee a rich result.
+- Claim/verify Google Business Profile, confirm the map pin and public address/phone, update real visiting hours and categories, add actual photos, and request genuine visitor reviews.
+- Confirm room availability, cottage status, package inclusions, rates and accessibility directly with the centre before adding further claims.
+
+Validation
+Production Angular build passed and prerendered two routes. TypeScript and whitespace checks passed. Generated HTML checks verified a single H1, canonical URL, social metadata, parseable JSON-LD and existing image files on every route. The three optional visitor pages and their navigation links have been removed.
+No live ranking or PageSpeed score is claimed. Changes require deployment before they affect the public site.

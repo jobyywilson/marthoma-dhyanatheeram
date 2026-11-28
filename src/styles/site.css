@@ -422,3 +422,9 @@ body:has(.info-dialog[open]) { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal.visible { animation: none; }
 }
+
+/* Visitor questions on the existing homepage. */
+.visitor-faq a { text-underline-offset: .2em; }
+.visitor-faq p { line-height: 1.75; max-width: 760px; }
+.visitor-faq details { border-bottom: 1px solid rgba(7,63,69,.2); padding: 1.25rem 0; }
+.visitor-faq summary { cursor: pointer; font-size: 1.125rem; font-weight: 600; }

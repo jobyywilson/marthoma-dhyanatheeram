@@ -45,7 +45,7 @@ export class Home {
       summary: 'Enjoy boat rides and experience Kerala’s unique backwaters.',
       details: ['A lakeside jetty is also available.'],
       photo: {
-        src: 'assets/ashtamudi-sunset-canoe.png',
+        src: 'assets/ashtamudi-sunset-canoe-optimized.webp',
         alt: 'Canoe ride on Ashtamudi Lake at sunset, with passengers wearing life jackets',
         width: 1122, height: 1402, position: '50% 30%',
         location: 'Ashtamudi', caption: 'Sunset canoe ride',
@@ -55,7 +55,7 @@ export class Home {
       title: 'Pets Collection',
       details: ['Discover the animal collection within the retreat grounds.'],
       photo: {
-        src: 'assets/pets-collection.png',
+        src: 'assets/pets-collection-optimized.webp',
         alt: 'Emu in a fenced enclosure shaded by coconut palms at Dhyanatheeram',
         width: 1536, height: 1024, position: '65% 50%',
         location: 'Perungalam', caption: 'Pets collection',
@@ -65,7 +65,7 @@ export class Home {
       title: 'Munroe Island Boat Cruise',
       details: ['Explore Munroe Island’s backwaters on a boat cruise, including mangrove exploration.'],
       photo: {
-        src: 'assets/munroe-island-boat-cruise.png',
+        src: 'assets/munroe-island-boat-cruise-optimized.webp',
         alt: 'Canoe passing beneath an arch of green mangrove trees reflected in the backwaters',
         width: 1122, height: 1402, position: '50% 53%',
         location: 'Munroe Island', caption: 'Mangrove canoe ride',
@@ -75,7 +75,7 @@ export class Home {
       title: 'Prayer & Reflection Spaces',
       details: ['Peaceful environment for spiritual renewal'],
       photo: {
-        src: 'assets/prayer-reflection-spaces.png',
+        src: 'assets/prayer-reflection-spaces-optimized.webp',
         alt: 'Red steps beneath trees beside a mural of praying hands',
         width: 937, height: 1679, position: '50% 35%',
         location: 'Perungalam', caption: 'Prayer steps',
@@ -105,7 +105,7 @@ export class Home {
       title: 'Children\u2019s Play Area',
       details: ['An outdoor play area for children in the retreat grounds.'],
       photo: {
-        src: 'assets/childrens-play-area.png',
+        src: 'assets/childrens-play-area-optimized.webp',
         alt: 'Blue garden swing with a yellow and maroon frame on the lawn among coconut palms',
         width: 1536, height: 1024,
         location: 'Perungalam', caption: 'Children\u2019s play area',

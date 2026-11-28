@@ -5,12 +5,12 @@ import { Leadership } from './leadership';
 export const routes: Routes = [
   {
     path: '', pathMatch: 'full', component: Home,
-    title: 'Mar Thoma Dhyanatheeram | Perungalam, Kollam',
-    data: { description: 'Explore Mar Thoma Dhyanatheeram, a lakeside spiritual retreat in Perungalam, Kollam, with guest rooms, day packages and spaces for prayer and fellowship.' },
+    title: 'Mar Thoma Dhyanatheeram | Lakeside Spiritual Retreat, Kollam',
+    data: { canonicalPath: '/', description: 'Explore Mar Thoma Dhyanatheeram, a lakeside spiritual retreat in Perungalam, Kollam, with guest rooms, day packages and spaces for prayer and fellowship.' },
   },
   {
     path: 'leadership', component: Leadership,
     title: 'Leadership & Stewardship | Mar Thoma Dhyanatheeram',
-    data: { description: 'Meet the church and project leadership guiding Mar Thoma Dhyanatheeram in Perungalam, Kollam.' },
+    data: { canonicalPath: '/leadership/', description: 'Meet the church and project leadership guiding Mar Thoma Dhyanatheeram in Perungalam, Kollam.' },
   },
 ];

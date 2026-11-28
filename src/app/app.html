@@ -1,6 +1,6 @@
-<header class="site-header" [class.scrolled]="scrolled() || leadershipPage()" #siteHeader>
+<header class="site-header" [class.scrolled]="scrolled() || interiorPage()" #siteHeader>
   <a class="brand" routerLink="/" fragment="home" aria-label="Mar Thoma Dhyanatheeram home">
-    <img class="brand-logo" src="assets/dhyanatheeram-logo-transparent.png" alt="Mar Thoma Dhyanatheeram" width="2164" height="727">
+    <img class="brand-logo" src="assets/dhyanatheeram-logo-small.webp" alt="Mar Thoma Dhyanatheeram" width="650" height="218">
   </a>
   <button class="menu-button" aria-controls="site-nav" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()" #menuButton>
     <span></span><span></span><span></span><span class="sr-only">Open menu</span>
@@ -36,7 +36,7 @@
       </div>
     </div>
     <div class="contact-footer">
-      <a class="brand" routerLink="/" fragment="home" aria-label="Mar Thoma Dhyanatheeram home"><img class="brand-logo" src="assets/dhyanatheeram-logo-transparent.png" alt="Mar Thoma Dhyanatheeram" width="2164" height="727" loading="lazy"></a>
+      <a class="brand" routerLink="/" fragment="home" aria-label="Mar Thoma Dhyanatheeram home"><img class="brand-logo" src="assets/dhyanatheeram-logo-small.webp" alt="Mar Thoma Dhyanatheeram" width="650" height="218" loading="lazy"></a>
       <p>© {{ year() }} Mar Thoma Dhyanatheeram</p>
     </div>
   </section>
