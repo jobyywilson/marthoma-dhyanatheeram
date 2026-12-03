@@ -62,7 +62,12 @@ export class Seo {
           geo: { '@type': 'GeoCoordinates', latitude: 8.9855615, longitude: 76.5956875 },
           hasMap: 'https://www.google.com/maps/search/?api=1&query=8.9855615%2C76.5956875',
         },
-        { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, url: `${siteOrigin}/`, name: 'Mar Thoma Dhyanatheeram', publisher: { '@id': `${siteOrigin}/#retreat` } },
+        {
+          '@type': 'WebSite', '@id': `${siteOrigin}/#website`, url: `${siteOrigin}/`,
+          name: 'Mar Thoma Dhyanatheeram',
+          alternateName: ['Mar Thoma Dhyanatheeram', 'Dhyanatheeram Kollam'],
+          publisher: { '@id': `${siteOrigin}/#retreat` },
+        },
         ...noindex ? [] : [{
           '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description,
           inLanguage: 'en-IN', isPartOf: { '@id': `${siteOrigin}/#website` }, about: { '@id': `${siteOrigin}/#retreat` },
