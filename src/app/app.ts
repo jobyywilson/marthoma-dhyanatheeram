@@ -11,6 +11,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 })
 export class SiteShell {
   protected readonly scrolled = signal(false);
+  protected readonly showWhatsApp = signal(false);
   protected readonly interiorPage = signal(false);
   protected readonly menuOpen = signal(false);
   protected readonly year = signal(new Date().getFullYear());
@@ -40,7 +41,10 @@ export class SiteShell {
       write: (onCleanup) => {
         this.siteHeader();
         const listeners = new AbortController();
-        const syncHeader = () => this.scrolled.set(window.scrollY > 36);
+        const syncHeader = () => {
+          this.scrolled.set(window.scrollY > 36);
+          this.showWhatsApp.set(window.scrollY > 240);
+        };
         syncHeader();
         this.year.set(new Date().getFullYear());
         window.addEventListener('scroll', syncHeader, { passive: true, signal: listeners.signal });

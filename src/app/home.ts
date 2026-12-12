@@ -1,7 +1,7 @@
 import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild, type WritableSignal } from '@angular/core';
 
 const photoInterval = 7000;
-const experiencePhotoInterval = 5000;
+const experiencePhotoInterval = 7000;
 const facilityPhotoInterval = 5000;
 
 type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boolean };
@@ -27,6 +27,54 @@ type ExperienceEntry = {
   host: { style: 'display: block' },
 })
 export class Home {
+  protected readonly roomTypes = [
+
+    {
+      name: 'Deluxe Rooms', climate: 'AC', description: 'A comfortable double room for a restful stay.',
+      amenities: ['Double bed', 'Air conditioning', 'TV & wardrobe'],
+      photos: [
+        { src: 'assets/deluxe-room-1.jpg', alt: 'Deluxe room with a double bed, air conditioning, curtained window and wall-mounted TV', caption: 'Deluxe room' },
+        { src: 'assets/deluxe-room-2.jpg', alt: 'TV, wardrobe and desk in the Deluxe room', caption: 'TV, wardrobe & desk' },
+        { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
+      ],
+    },
+    {
+      name: 'Premium Rooms', climate: 'AC', description: 'A welcoming double room with an attached bathroom.',
+      amenities: ['Double bed', 'Tea & coffee facilities', 'Attached bathroom'],
+      photos: [
+        { src: 'assets/premium-room-1.jpg', alt: 'Premium room double bed with white linen, wooden headboard and kettle', caption: 'Premium room' },
+        { src: 'assets/premium-room-2.jpg', alt: 'Another view of the Premium room double bed and bedside tea and coffee facilities', caption: 'A closer look inside' },
+        { src: 'assets/premium-bathroom.jpg', alt: 'Premium room attached bathroom with shower fittings, toilet and washbasin', caption: 'Attached bathroom' },
+        { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
+      ],
+    },
+    {
+      name: 'Dormitory', climate: 'Non-AC', description: 'Shared accommodation with individual single beds.',
+      amenities: ['Single beds', 'Non-AC'],
+      photos: [
+        { src: 'assets/non-ac-dormitory.jpg', alt: 'Non-AC dormitory with multiple wooden single beds, red bedding and a curtained window', caption: 'Non-AC Dormitory' },
+      ],
+    },
+  ];
+  protected readonly selectedRoomType = signal(0);
+  protected readonly selectedRoomPhoto = signal(0);
+
+  protected moveRoomGalleryPhoto(direction: number): void {
+    const count = this.roomTypes[this.selectedRoomType()].photos.length;
+    this.selectedRoomPhoto.update(index => (index + direction + count) % count);
+  }
+
+  protected readonly restaurantPhotos = [
+    { src: 'assets/lakeview-restaurant-interior-1.jpg', alt: 'Wide view of the restaurant dining room with wooden chairs, white tables and a serving counter', caption: 'A look around the dining room' },
+    { src: 'assets/lakeview-restaurant-interior-2.jpg', alt: 'Restaurant tables beside broad glass windows, with handwashing facilities at the far end', caption: 'Dining beside the windows' },
+    { src: 'assets/lakeview-restaurant-interior-3.jpg', alt: 'Another view of the restaurant seating and tables along the glass windows', caption: 'Space to gather over a meal' },
+  ];
+  protected readonly currentRestaurantPhoto = signal(0);
+
+  protected moveRestaurantPhoto(direction: number): void {
+    this.currentRestaurantPhoto.update(index => (index + direction + this.restaurantPhotos.length) % this.restaurantPhotos.length);
+  }
+
   protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, nestled on the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
   protected readonly experienceEntries: readonly ExperienceEntry[] = [
     {
@@ -321,7 +369,7 @@ export class Home {
 
     const syncRotation = () => {
       window.clearTimeout(timer);
-      if (listeners.signal.aborted || !inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined || pending) return;
+      if (listeners.signal.aborted || !inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined || pending || this.host.querySelector('dialog[open]')) return;
       timer = window.setTimeout(() => select(this.currentExperiencePhoto() + 1, false), experiencePhotoInterval);
     };
     const select = (index: number, manual: boolean, focusIndicator = false) => {
@@ -332,7 +380,7 @@ export class Home {
       const commit = () => {
         if (listeners.signal.aborted || version !== selectionVersion) return;
         pending = false;
-        if (!manual && (!inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined)) {
+        if (!manual && (!inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined || this.host.querySelector('dialog[open]'))) {
           syncRotation();
           return;
         }
@@ -358,6 +406,7 @@ export class Home {
       }
     };
     this.selectExperienceEntry = select;
+    this.host.addEventListener('close', syncRotation, { capture: true, signal: listeners.signal });
 
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;

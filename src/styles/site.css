@@ -1,3 +1,7 @@
+.floating-whatsapp { position: fixed; z-index: 50; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid white; border-radius: 50%; background: #128c4b; color: white; box-shadow: 0 4px 16px rgba(0,0,0,.22); }
+.floating-whatsapp svg { width: 29px; height: 29px; }
+.floating-whatsapp:hover { background: #0c733d; }
+.floating-whatsapp:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 :root {
   --ink: #082f34;
   --ink-2: #10464b;
@@ -104,6 +108,21 @@ button { font: inherit; }
 .experience-dot.is-current span { width: 1.75rem; background: var(--mint); }
 .experience-dot:hover span { background: white; }
 .experience-dot:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.experience-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.experience-arrows { display: flex; gap: .625rem; }
+.experience-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: transparent; color: white; font-size: 1.4rem; cursor: pointer; }
+.experience-view-all { min-height: 44px; padding: .5rem 0; border: 0; background: transparent; color: white; font: inherit; font-size: .9375rem; text-decoration: underline; text-underline-offset: .3rem; cursor: pointer; }
+.experience-view-all span { margin-left: .5rem; }
+.experience-arrows button:hover { background: rgba(255,255,255,.15); }
+.experience-actions button:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+.info-dialog.all-experiences { box-sizing: border-box; width: 68rem; }
+.all-experiences-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.all-experiences-card { overflow: hidden; border: 1px solid var(--line); border-radius: .5rem; background: #fffdfa; }
+.all-experiences-card > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.all-experiences-card > div { padding: 1rem; }
+.all-experiences-card h3 { margin: 0 0 .5rem; color: var(--ink-2); font-size: 1.2rem; }
+.all-experiences-card p { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.5; }
+@media (max-width: 600px) { .all-experiences-grid { grid-template-columns: minmax(0, 1fr); } }
 .experience-extras { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid rgba(255,255,255,.18); }
 .experience-amenities { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; color: var(--mint); font-size: .875rem; line-height: 1.5; }
 .experience-amenities li { display: flex; align-items: center; gap: .6rem; min-width: 0; }
@@ -160,10 +179,6 @@ button { font: inherit; }
 /* Keep Stay compact without changing the matching Gather cards. */
 #facilities-stay .facility-card { background: #fffdf8; border-color: #e2d7c7; box-shadow: 0 4px 16px rgba(89, 68, 39, .055); }
 #facilities-stay .stay-card-amenities { border-top-color: #e2d7c7; }
-#facilities-stay .facility-card-photo img { aspect-ratio: 9 / 4; }
-#facilities-stay .facility-card-copy { padding: clamp(1rem, 1.4vw, 1.25rem); }
-#facilities-stay .facility-card-label { margin-bottom: .375rem; }
-#facilities-stay h4 { margin-bottom: .375rem; font-size: clamp(1.375rem, 2.2vw, 2rem); }
 #facilities-stay .facility-card-description { line-height: 1.5; }
 #facilities-stay .stay-card-amenities { gap: .25rem 1.25rem; margin-top: .5rem; padding-top: .5rem; }
 /* Keep the room's compact photo frame while its two views crossfade. */
@@ -211,6 +226,25 @@ button { font: inherit; }
 .share-link-details[open] summary::after { content: "−"; }
 .share-link-details input { display: block; width: 100%; min-width: 0; min-height: 2.75rem; margin: .15rem 0 .4rem; padding: .65rem; border: 1px solid rgba(8,47,52,.2); border-radius: .35rem; background: #eaf3ed; color: var(--ink-2); font: inherit; font-size: 1rem; }
 .share-dialog button:focus-visible, .share-link-details summary:focus-visible, .share-link-details input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+#facilities-dining .facility-card-photo, .room-type-photo { position: relative; }
+#facilities-stay .room-type-photo img { aspect-ratio: 16 / 9; object-position: center 65%; }
+.restaurant-view-inside { position: absolute; right: .875rem; bottom: .875rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 10px; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: 0 2px 10px rgba(4,34,38,.2); cursor: pointer; }
+.restaurant-view-inside svg { width: 23px; height: 23px; }
+.restaurant-view-inside:hover { background: var(--teal); color: white; }
+.restaurant-gallery { box-sizing: border-box; width: 64rem; padding: clamp(1rem, 3vw, 2rem); }
+.restaurant-gallery-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.restaurant-gallery-header h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+.restaurant-gallery-header form { flex-shrink: 0; }
+.restaurant-gallery-photo { margin: 0; }
+.restaurant-gallery-photo > img { display: block; width: 100%; height: auto; max-height: 58dvh; object-fit: contain; background: #132e30; border-radius: .4rem; }
+.restaurant-gallery-photo figcaption { padding-top: .75rem; color: var(--ink-2); font-size: .875rem; }
+.restaurant-gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
+.restaurant-gallery-thumbnails { display: flex; justify-content: center; gap: .5rem; min-width: 0; }
+.restaurant-gallery-thumbnails button { width: clamp(48px, 14vw, 100px); padding: 3px; border: 2px solid transparent; border-radius: .35rem; background: transparent; cursor: pointer; }
+.restaurant-gallery-thumbnails button[aria-pressed="true"] { border-color: var(--teal); }
+.restaurant-gallery-thumbnails img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .15rem; }
+.restaurant-gallery-arrow { flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--ink); font-size: 1.25rem; cursor: pointer; }
+:is(.restaurant-view-inside, .restaurant-gallery button):focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 body:has(.info-dialog[open]) { overflow: hidden; }
 
 .project { background: white; }
@@ -324,7 +358,7 @@ body:has(.info-dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 1100px) {
-  .facility-gather-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :is(.facility-stay-cards, .facility-gather-cards) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1001px) {
@@ -369,7 +403,7 @@ body:has(.info-dialog[open]) { overflow: hidden; }
   .facilities .button { min-height: 2.75rem; }
   :is(.facility-stay-cards, .facility-gather-cards) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; column-gap: .5rem; margin-inline-end: -1.25rem; padding: .25rem 1.25rem .75rem 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0 1.25rem; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #8aa5a1 transparent; }
   :is(.facility-stay-cards, .facility-gather-cards) .facility-card { scroll-snap-align: start; }
-  .facility-gather-cards .facility-card { scroll-snap-stop: always; }
+  :is(.facility-stay-cards, .facility-gather-cards) .facility-card { scroll-snap-stop: always; }
   .facility-cards:focus-visible { outline-offset: -2px; }
   .facility-card-carousel { display: block; position: relative; margin-top: 1.5rem; }
   .facility-card-carousel .facility-cards { margin-top: 0; }

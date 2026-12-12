@@ -68,6 +68,13 @@
           }
         </div>
       </div>
+      <div class="experience-actions">
+        <div class="experience-arrows" role="group" aria-label="Browse experiences">
+          <button type="button" aria-label="Previous experience" (click)="selectExperience(currentExperiencePhoto() - 1)"><span aria-hidden="true">←</span></button>
+          <button type="button" aria-label="Next experience" (click)="selectExperience(currentExperiencePhoto() + 1)"><span aria-hidden="true">→</span></button>
+        </div>
+        <button class="experience-view-all" type="button" aria-haspopup="dialog" (click)="allExperiences.showModal()">View all experiences <span aria-hidden="true">↗</span></button>
+      </div>
       <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ experienceAnnouncement() }}</p>
 
     </div>
@@ -91,44 +98,41 @@
           </div>
         </div>
         <div class="facility-cards facility-stay-cards" id="stay-card-track" #stayCards tabindex="0" role="region" aria-labelledby="facilities-stay-title" aria-describedby="stay-swipe-hint">
-          <article class="facility-card" aria-labelledby="stay-rooms-title">
-            <figure class="facility-card-photo room-photos" #roomImages>
-              <img class="room-photo-wide" [class.is-current]="currentRoomPhoto() === 0" [attr.aria-hidden]="currentRoomPhoto() !== 0" src="assets/guest-room-window-view-optimized.webp" alt="Double bed with floral cushions beside a curtained window in a warmly lit guest room" loading="lazy" width="1199" height="1312">
-              <img class="room-photo-detail" [class.is-current]="currentRoomPhoto() === 1" [attr.aria-hidden]="currentRoomPhoto() !== 1" src="assets/guest-room-bed-detail-optimized.webp" alt="Close view of the guest room's double bed, floral cushions, wooden headboard and bedside table" loading="lazy" width="1086" height="1448">
-            </figure>
-            <div class="facility-card-copy">
-              <p class="facility-card-label">Rooms &amp; Suites</p>
-              <h4 id="stay-rooms-title">Well-appointed Rooms</h4>
-              <p class="facility-card-description">Spacious, comfortable and thoughtfully designed.</p>
-              <ul class="stay-card-amenities" aria-label="Room amenities">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M5 9V5h14v4M3 18v2m18-2v2M8 9V7m8 2V7"/></svg><span>Comfortable beds</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg><span>Air conditioning</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4"/></svg><span>Bedside power</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="facility-card" aria-labelledby="stay-cottage-title">
+          @for (room of roomTypes; track room.name; let roomIndex = $index) {
+            <article class="facility-card" [attr.aria-labelledby]="'stay-room-title-' + roomIndex">
+              <figure class="facility-card-photo room-type-photo">
+                <img [src]="room.photos[0].src" [alt]="room.photos[0].alt" loading="lazy" width="1920" height="1281">
+                <button class="restaurant-view-inside" type="button" [attr.aria-label]="'View ' + room.name + ' photos'" [title]="'View room · ' + room.photos.length + ' photos'" aria-haspopup="dialog" (click)="selectedRoomType.set(roomIndex); selectedRoomPhoto.set(0); roomGallery.showModal()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 13l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
+                </button>
+              </figure>
+              <div class="facility-card-copy">
+                <h4 [id]="'stay-room-title-' + roomIndex">{{ room.name }}</h4>
+                <ul class="stay-card-amenities" [attr.aria-label]="room.name + ' amenities'">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>
+                    <span>{{ room.climate }}</span>
+                  </li>
+                  @if (room.climate === 'AC') {
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg><span>Free Wi-Fi</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 10 2-6h12l2 6M3 10h18v9H3zM5 19v2m14-2v2M6 14h2m8 0h2"/></svg><span>Ample on-site parking</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8q2-3 4 0t4 0 4 0 4 0 2 0M3 13q2-3 4 0t4 0 4 0 4 0 2 0M3 18q2-3 4 0t4 0 4 0 4 0 2 0"/></svg><span>Lakeside setting</span></li>
+                  }
+                </ul>
+              </div>
+            </article>
+          }
+          <article class="facility-card" aria-labelledby="guest-lounge-title">
             <figure class="facility-card-photo">
-              <img src="assets/proposed-lakeview-cottage.webp" alt="Architectural rendering of a proposed A-frame cottage with a glass-fronted upper floor" loading="lazy" width="605" height="403">
+              <img src="assets/guest-lounge.jpg" alt="Guest lounge with cushioned wooden chairs, a large table and a seating area beside curtained windows" loading="lazy" width="1504" height="1004">
             </figure>
             <div class="facility-card-copy">
-              <p class="facility-card-label">Private cottage</p>
-              <h4 id="stay-cottage-title">Lakefront Honeymoon Cottage</h4>
-              <p class="facility-card-description">A private retreat with a viewing gallery overlooking Ashtamudi Lake.</p>
-              <ul class="stay-card-amenities" aria-label="Cottage features">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8q2-3 4 0t4 0 4 0 4 0 2 0M3 13q2-3 4 0t4 0 4 0 4 0 2 0M3 18q2-3 4 0t4 0 4 0 4 0 2 0"/></svg><span>Lake views</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 12h16M5 12v9m4-9v9m6-9v9m4-9v9M7 12V3h10v9"/></svg><span>Viewing gallery</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 11 10-8 10 8M5 9v12h14V9M10 21v-7h4v7"/></svg><span>Private retreat</span></li>
-              </ul>
+              <h4 id="guest-lounge-title">Guest Lounge</h4>
+              <p class="facility-card-description">A shared space to relax and spend time together.</p>
             </div>
           </article>
         </div>
       </div>
-      <ul class="facility-amenities" aria-label="Shared stay amenities">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg><span>Free Wi-Fi</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 10 2-6h12l2 6M3 10h18v9H3zM5 19v2m14-2v2M6 14h2m8 0h2"/></svg><span>Ample on-site parking</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8q2-3 4 0t4 0 4 0 4 0 2 0M3 13q2-3 4 0t4 0 4 0 4 0 2 0M3 18q2-3 4 0t4 0 4 0 4 0 2 0"/></svg><span>Lakeside setting</span></li>
-      </ul>
     </section>
 
     <section class="facilities-section facilities-section-mint section" id="facilities-gather" aria-labelledby="facilities-gather-title">
@@ -147,9 +151,8 @@
         </div>
         <div class="facility-cards facility-gather-cards" id="gather-card-track" #gatherCards tabindex="0" role="region" aria-labelledby="facilities-gather-title" aria-describedby="gather-swipe-hint">
           <article class="facility-card" aria-labelledby="gather-meetings-title">
-            <figure class="facility-card-photo conference-photos" #conferenceImages>
-              <img class="conference-photo-evening" [class.is-current]="currentConferencePhoto() === 0" [attr.aria-hidden]="currentConferencePhoto() !== 0" src="assets/dhyanatheeram-building-evening-optimized.webp" alt="Exterior of Dhyanatheeram at dusk, with illuminated balconies and palm trees" loading="lazy" width="1521" height="1034">
-              <img class="conference-photo-overlay" [class.is-current]="currentConferencePhoto() === 1" [attr.aria-hidden]="currentConferencePhoto() !== 1" src="assets/dhyanatheeram-building-enhanced-optimized.webp" alt="Daytime exterior of Dhyanatheeram, with white columns, balconies and a landscaped entrance" loading="lazy" width="978" height="1608">
+            <figure class="facility-card-photo">
+              <img src="assets/conference-hall-interior.jpg" alt="Conference hall interior with rows of chairs, a central aisle and a raised stage" loading="lazy" width="1504" height="1004">
             </figure>
             <div class="facility-card-copy">
               <p class="facility-card-label">Meetings &amp; events</p>
@@ -163,7 +166,7 @@
           </article>
           <article class="facility-card" aria-labelledby="gather-amphitheatre-title">
             <figure class="facility-card-photo">
-              <img src="assets/garden-paths.webp" alt="Paved paths and lawns in the retreat gardens leading towards Ashtamudi Lake" loading="lazy" width="1600" height="1063">
+              <img src="assets/amphitheater-gathering.jpg" alt="A speaker addressing a seated gathering in the covered, open-sided amphitheater" loading="lazy" width="1504" height="1004">
             </figure>
             <div class="facility-card-copy">
               <p class="facility-card-label">Open-air gatherings</p>
@@ -177,7 +180,10 @@
           </article>
           <article class="facility-card" id="facilities-dining" aria-labelledby="facilities-dining-title">
             <figure class="facility-card-photo">
-              <img src="assets/restaurant-exterior-rendering.webp" alt="Architectural rendering of the Dhyanatheeram restaurant, with broad windows and a central entrance at sunset" loading="lazy" width="1677" height="938">
+              <img src="assets/lakeview-restaurant-exterior.jpg" alt="The Lakeview Restaurant exterior with broad glass windows shaded by leafy trees" loading="lazy" width="1920" height="1281">
+              <button class="restaurant-view-inside" type="button" aria-label="View restaurant interior photos" title="View inside · 3 photos" aria-haspopup="dialog" (click)="currentRestaurantPhoto.set(0); restaurantGallery.showModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 13l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
+              </button>
             </figure>
             <div class="facility-card-copy">
               <p class="facility-card-label">Dining</p>
@@ -230,6 +236,69 @@
   <details><summary>Can I visit for the day?</summary><p>Contact the centre before travelling to confirm visiting arrangements, day packages, meal options and any activities available on your date.</p></details>
   <details><summary>What should I confirm before travelling?</summary><p>Ask about check-in and check-out, meals, accessibility requirements and your arrival route. For boat arrivals, confirm the jetty and current timings with the centre.</p></details>
 </section>
+
+<dialog class="info-dialog restaurant-gallery" #roomGallery [attr.aria-label]="roomTypes[selectedRoomType()].name + ' photos'" (keydown.arrowleft)="moveRoomGalleryPhoto(-1); $event.preventDefault()" (keydown.arrowright)="moveRoomGalleryPhoto(1); $event.preventDefault()">
+  <div class="restaurant-gallery-header">
+    <p class="facility-card-label">{{ roomTypes[selectedRoomType()].name }}</p>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close room gallery">Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <figure class="restaurant-gallery-photo">
+    <img [src]="roomTypes[selectedRoomType()].photos[selectedRoomPhoto()].src" [alt]="roomTypes[selectedRoomType()].photos[selectedRoomPhoto()].alt" width="1920" height="1281">
+    <figcaption aria-live="polite" aria-atomic="true">{{ roomTypes[selectedRoomType()].photos[selectedRoomPhoto()].caption }} · {{ selectedRoomPhoto() + 1 }} / {{ roomTypes[selectedRoomType()].photos.length }}</figcaption>
+  </figure>
+  <div class="restaurant-gallery-controls">
+    <button class="restaurant-gallery-arrow" type="button" aria-label="Previous room photo" (click)="moveRoomGalleryPhoto(-1)">←</button>
+    <div class="restaurant-gallery-thumbnails" aria-label="Choose a room photo">
+      @for (photo of roomTypes[selectedRoomType()].photos; track photo.src; let index = $index) {
+        <button type="button" [attr.aria-label]="'View ' + photo.caption" [attr.aria-pressed]="selectedRoomPhoto() === index" (click)="selectedRoomPhoto.set(index)">
+          <img [src]="photo.src" alt="" width="120" height="80" loading="lazy">
+        </button>
+      }
+    </div>
+    <button class="restaurant-gallery-arrow" type="button" aria-label="Next room photo" (click)="moveRoomGalleryPhoto(1)">→</button>
+  </div>
+</dialog>
+
+<dialog class="info-dialog restaurant-gallery" #restaurantGallery aria-label="The Lakeview Restaurant interior photos" (keydown.arrowleft)="moveRestaurantPhoto(-1); $event.preventDefault()" (keydown.arrowright)="moveRestaurantPhoto(1); $event.preventDefault()">
+  <div class="restaurant-gallery-header">
+    <div>
+      <p class="facility-card-label">Step inside</p>
+    </div>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close restaurant gallery">Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <figure class="restaurant-gallery-photo">
+    <img [src]="restaurantPhotos[currentRestaurantPhoto()].src" [alt]="restaurantPhotos[currentRestaurantPhoto()].alt" width="1920" height="1077">
+    <figcaption aria-live="polite" aria-atomic="true">{{ restaurantPhotos[currentRestaurantPhoto()].caption }} · {{ currentRestaurantPhoto() + 1 }} / {{ restaurantPhotos.length }}</figcaption>
+  </figure>
+  <div class="restaurant-gallery-controls">
+    <button class="restaurant-gallery-arrow" type="button" aria-label="Previous interior photo" (click)="moveRestaurantPhoto(-1)">←</button>
+    <div class="restaurant-gallery-thumbnails" aria-label="Choose an interior photo">
+      @for (photo of restaurantPhotos; track photo.src; let index = $index) {
+        <button type="button" [attr.aria-label]="'View interior photo ' + (index + 1)" [attr.aria-pressed]="currentRestaurantPhoto() === index" (click)="currentRestaurantPhoto.set(index)">
+          <img [src]="photo.src" alt="" width="120" height="67" loading="lazy">
+        </button>
+      }
+    </div>
+    <button class="restaurant-gallery-arrow" type="button" aria-label="Next interior photo" (click)="moveRestaurantPhoto(1)">→</button>
+  </div>
+</dialog>
+
+<dialog class="info-dialog all-experiences" #allExperiences aria-labelledby="all-experiences-title">
+  <form method="dialog"><button type="submit" autofocus aria-label="Close all experiences">Close <span aria-hidden="true">×</span></button></form>
+  <h2 id="all-experiences-title">Explore every experience</h2>
+  <div class="all-experiences-grid">
+    @for (entry of experienceEntries; track entry.title) {
+      <article class="all-experiences-card">
+        <img [src]="entry.photo.src" [alt]="entry.photo.alt" [width]="entry.photo.width" [height]="entry.photo.height" [style.object-position]="entry.photo.position ?? '50% 50%'" loading="lazy">
+        <div>
+          <h3>{{ entry.title }}</h3>
+          @if (entry.summary) { <p>{{ entry.summary }}</p> }
+          @for (detail of entry.details; track detail) { <p>{{ detail }}</p> }
+        </div>
+      </article>
+    }
+  </div>
+</dialog>
 
 <dialog class="info-dialog" id="about-more" #aboutMore aria-labelledby="about-more-title">
   <form method="dialog">
