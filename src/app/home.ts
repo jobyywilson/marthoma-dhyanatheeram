@@ -1,28 +1,55 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild, type WritableSignal } from '@angular/core';
+import { siteOrigin } from './seo';
 
 const photoInterval = 7000;
 const experiencePhotoInterval = 7000;
 const facilityPhotoInterval = 5000;
 
+const deluxeAndPremiumAmenities = [
+  'Tea and coffee maker',
+  'Free Wi-Fi',
+  'Valet parking',
+  'Extra bed available',
+  'Spacious bathroom',
+] as const;
+
 type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boolean };
+
+type StayRoomDetails = {
+  name: string;
+  description: string;
+  climate?: string;
+  amenities: readonly string[];
+};
+
+type FacilityPhotoGallery = {
+  name: string;
+  photos: readonly { src: string; alt: string; caption: string }[];
+};
+
+type ExperiencePhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  position?: string;
+  enhanceContrast?: boolean;
+};
 
 type ExperienceEntry = {
   title: string;
   summary?: string;
   details: readonly string[];
-  photo: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-    position?: string;
-    location: string;
-    caption: string;
-  };
+  photo: ExperiencePhoto & { location: string };
+  cardPhoto?: ExperiencePhoto;
+  additionalPhotos?: readonly ExperiencePhoto[];
 };
 
 @Component({
   selector: 'app-home',
+  imports: [NgTemplateOutlet],
   templateUrl: './home.html',
   host: { style: 'display: block' },
 })
@@ -30,8 +57,8 @@ export class Home {
   protected readonly roomTypes = [
 
     {
-      name: 'Deluxe Rooms', climate: 'AC', description: 'A comfortable double room for a restful stay.',
-      amenities: ['Double bed', 'Air conditioning', 'TV & wardrobe'],
+      name: 'Deluxe Rooms', climate: 'AC', description: 'Unwind in an air-conditioned room with a queen bed and a balcony overlooking the lake.',
+      amenities: deluxeAndPremiumAmenities,
       photos: [
         { src: 'assets/deluxe-room-1.jpg', alt: 'Deluxe room with a double bed, air conditioning, curtained window and wall-mounted TV', caption: 'Deluxe room' },
         { src: 'assets/deluxe-room-2.jpg', alt: 'TV, wardrobe and desk in the Deluxe room', caption: 'TV, wardrobe & desk' },
@@ -39,8 +66,8 @@ export class Home {
       ],
     },
     {
-      name: 'Premium Rooms', climate: 'AC', description: 'A welcoming double room with an attached bathroom.',
-      amenities: ['Double bed', 'Tea & coffee facilities', 'Attached bathroom'],
+      name: 'Premium Rooms', climate: 'AC', description: 'An air-conditioned room with a queen bed, a lake-view balcony and a spacious attached bathroom.',
+      amenities: deluxeAndPremiumAmenities,
       photos: [
         { src: 'assets/premium-room-1.jpg', alt: 'Premium room double bed with white linen, wooden headboard and kettle', caption: 'Premium room' },
         { src: 'assets/premium-room-2.jpg', alt: 'Another view of the Premium room double bed and bedside tea and coffee facilities', caption: 'A closer look inside' },
@@ -49,25 +76,58 @@ export class Home {
       ],
     },
     {
-      name: 'Dormitory', climate: 'Non-AC', description: 'Shared accommodation with individual single beds.',
-      amenities: ['Single beds', 'Non-AC'],
+      name: 'Dormitory', climate: 'AC & non-AC options', description: 'Shared accommodation with individual single beds.',
+      amenities: ['Single beds', 'AC & non-AC options'],
       photos: [
         { src: 'assets/non-ac-dormitory.jpg', alt: 'Non-AC dormitory with multiple wooden single beds, red bedding and a curtained window', caption: 'Non-AC Dormitory' },
       ],
     },
   ];
-  protected readonly selectedRoomType = signal(0);
-  protected readonly selectedRoomPhoto = signal(0);
+  protected readonly loungeGallery: FacilityPhotoGallery = {
+    name: 'Guest Lounge',
+    photos: [
+      { src: 'assets/guest-lounge.jpg', alt: 'Guest lounge with cushioned wooden chairs, a large table and a seating area beside curtained windows', caption: 'Guest Lounge overview' },
+      { src: 'assets/guest-lounge-table.webp', alt: 'Cushioned wooden chairs around a glass-topped table in the Guest Lounge', caption: 'Guest Lounge table and seating' },
+    ],
+  };
+  protected readonly conferenceGallery: FacilityPhotoGallery = {
+    name: 'Conference & Meeting Facilities',
+    photos: [
+      { src: 'assets/conference-hall-interior.jpg', alt: 'Conference hall interior with rows of chairs, a central aisle and a raised stage', caption: 'Conference hall' },
+      { src: 'assets/retreat-exterior-evening.webp', alt: 'The illuminated retreat building framed by palms at dusk', caption: 'Retreat exterior at dusk' },
+    ],
+  };
+  protected readonly selectedFacilityGallery = signal<FacilityPhotoGallery>(this.roomTypes[0]);
+  protected readonly selectedFacilityPhoto = signal(0);
+  protected readonly royalFamilySuite: StayRoomDetails = {
+    name: 'Royal Family Suite',
+    description: 'A suite for families staying together.',
+    amenities: ['Sleeps 4 guests', '2 extra beds available'],
+  };
+  protected readonly selectedRoomDetails = signal<StayRoomDetails | null>(null);
 
-  protected moveRoomGalleryPhoto(direction: number): void {
-    const count = this.roomTypes[this.selectedRoomType()].photos.length;
-    this.selectedRoomPhoto.update(index => (index + direction + count) % count);
+  protected openRoomDetails(dialog: HTMLDialogElement, room: StayRoomDetails): void {
+    this.selectedRoomDetails.set(room);
+    dialog.showModal();
+  }
+
+  protected openFacilityGallery(dialog: HTMLDialogElement, gallery: FacilityPhotoGallery): void {
+    this.selectedFacilityGallery.set(gallery);
+    this.selectedFacilityPhoto.set(0);
+    dialog.showModal();
+  }
+
+  protected moveFacilityGalleryPhoto(direction: number): void {
+    const count = this.selectedFacilityGallery().photos.length;
+    this.selectedFacilityPhoto.update(index => (index + direction + count) % count);
   }
 
   protected readonly restaurantPhotos = [
-    { src: 'assets/lakeview-restaurant-interior-1.jpg', alt: 'Wide view of the restaurant dining room with wooden chairs, white tables and a serving counter', caption: 'A look around the dining room' },
-    { src: 'assets/lakeview-restaurant-interior-2.jpg', alt: 'Restaurant tables beside broad glass windows, with handwashing facilities at the far end', caption: 'Dining beside the windows' },
-    { src: 'assets/lakeview-restaurant-interior-3.jpg', alt: 'Another view of the restaurant seating and tables along the glass windows', caption: 'Space to gather over a meal' },
+    { src: 'assets/lakeview-restaurant-interior-1.jpg', alt: 'Wide view of the restaurant dining room with wooden chairs, white tables and a serving counter', caption: 'A look around the dining room', width: 1920, height: 1077 },
+    { src: 'assets/lakeview-restaurant-interior-2.jpg', alt: 'Restaurant tables beside broad glass windows, with handwashing facilities at the far end', caption: 'Dining beside the windows', width: 1920, height: 1077 },
+    { src: 'assets/lakeview-restaurant-interior-3.jpg', alt: 'Another view of the restaurant seating and tables along the glass windows', caption: 'Space to gather over a meal', width: 1920, height: 1077 },
+    { src: 'assets/lakeview-restaurant-entrance.webp', alt: 'Glass doors and windows at the Lakeview Restaurant entrance, framed by trees and palms', caption: 'Lakeview Restaurant entrance', width: 1920, height: 1282 },
+    { src: 'assets/lakeview-restaurant-at-night.webp', alt: 'The illuminated Lakeview Restaurant exterior beside a red walkway and palms at night', caption: 'Lakeview Restaurant at night', width: 1920, height: 1078 },
   ];
   protected readonly currentRestaurantPhoto = signal(0);
 
@@ -78,6 +138,21 @@ export class Home {
   protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, nestled on the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
   protected readonly experienceEntries: readonly ExperienceEntry[] = [
     {
+      title: 'Retreat Grounds',
+      details: ['The landscaped entrance to Mar Thoma Dhyanatheeram.'],
+      photo: {
+        src: 'assets/dhyanatheeram-front-daylight.webp',
+        alt: 'Daytime view of the retreat entrance with red steps, white columns and palm trees',
+        width: 1920, height: 1282,
+        location: 'Perungalam', caption: 'Dhyanatheeram in daylight',
+      },
+      cardPhoto: {
+        src: 'assets/dhyanatheeram-building-enhanced-optimized.webp',
+        alt: 'Daytime view of the retreat building from the courtyard and fountain',
+        width: 978, height: 1608, caption: 'Dhyanatheeram in daylight',
+      },
+    },
+    {
       title: 'Breathtaking Surroundings',
       summary: 'Step out to calm waters, lush greenery and the beauty of nature.',
       details: ['Explore the Boat Heritage Gallery and landscaped gardens, with paved walking paths around the grounds.'],
@@ -87,17 +162,31 @@ export class Home {
         width: 1600, height: 1063,
         location: 'Perungalam', caption: 'Ashtamudi waterfront',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/ashtamudi-canoe-and-flowers.webp',
+          alt: 'A canoe on Ashtamudi Lake framed by pink flowers',
+          width: 1504, height: 1004, caption: 'A quiet moment on Ashtamudi Lake',
+        },
+      ],
     },
     {
       title: 'Explore Ashtamudi Lake',
       summary: 'Enjoy boat rides and experience Kerala’s unique backwaters.',
       details: ['A lakeside jetty is also available.'],
       photo: {
-        src: 'assets/ashtamudi-sunset-canoe-optimized.webp',
-        alt: 'Canoe ride on Ashtamudi Lake at sunset, with passengers wearing life jackets',
-        width: 1122, height: 1402, position: '50% 30%',
-        location: 'Ashtamudi', caption: 'Sunset canoe ride',
+        src: 'assets/ashtamudi-covered-boat.webp',
+        alt: 'A covered passenger boat on the lake with a palm-lined shore in the distance',
+        width: 1600, height: 1069, position: '55% 65%',
+        location: 'Ashtamudi', caption: 'A boat ride on the lake',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/ashtamudi-boat-passengers.webp',
+          alt: 'Passengers seated along both sides of the covered boat',
+          width: 1600, height: 1069, caption: 'Guests aboard',
+        },
+      ],
     },
     {
       title: 'Pets Collection',
@@ -128,6 +217,13 @@ export class Home {
         width: 937, height: 1679, position: '50% 35%',
         location: 'Perungalam', caption: 'Prayer steps',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/steps-to-prayer-garden.webp',
+          alt: 'Red garden steps beside a scripture plaque and white flowers',
+          width: 1504, height: 1004, caption: 'Steps to the prayer garden',
+        },
+      ],
     },
     {
       title: 'Island Village Walk',
@@ -143,10 +239,10 @@ export class Home {
       title: 'Meditation Center',
       details: ['A Meditation Center set in peaceful natural surroundings.'],
       photo: {
-        src: 'assets/coconut-grove.webp',
-        alt: 'A covered shelter and winding paths among coconut palms overlooking the lake',
-        width: 1600, height: 1063,
-        location: 'Perungalam', caption: 'Coconut grove',
+        src: 'assets/meditation-center-cross.webp',
+        alt: 'A stone cross beside a garden path and coconut palms at the Meditation Center',
+        width: 1504, height: 1004, position: '36% 50%',
+        location: 'Perungalam', caption: 'Meditation Center grounds',
       },
     },
     {
@@ -158,8 +254,29 @@ export class Home {
         width: 1536, height: 1024,
         location: 'Perungalam', caption: 'Children\u2019s play area',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/playground-slide.webp',
+          alt: 'A red playground slide with blue steps and yellow rails on the lawn',
+          width: 1535, height: 1025, caption: 'Playground slide',
+        },
+        {
+          src: 'assets/playground-bench-swing.webp',
+          alt: 'A brightly painted bench swing beside the lake',
+          width: 1504, height: 1004, caption: 'Lakeside bench swing', enhanceContrast: true,
+        },
+        {
+          src: 'assets/playground-swings.webp',
+          alt: 'Two children riding the playground swings in the retreat garden',
+          width: 1504, height: 1004, caption: 'Playground swings', enhanceContrast: true,
+        },
+      ],
     },
   ];
+  protected readonly experienceCardPhotos: readonly (readonly ExperiencePhoto[])[] = this.experienceEntries.map(
+    entry => [entry.cardPhoto ?? entry.photo, ...(entry.additionalPhotos ?? [])],
+  );
+  protected readonly selectedExperienceCardPhotos = signal<Readonly<Partial<Record<number, number>>>>({});
   protected readonly dialogsReady = signal(false);
   protected readonly currentSlide = signal(0);
   protected readonly previousSlide = signal(-1);
@@ -170,7 +287,13 @@ export class Home {
   protected readonly currentRoomPhoto = signal(0);
   protected readonly stayCardNavigation = signal<FacilityCardNavigation>({ overflows: false, previous: false, next: false });
   protected readonly gatherCardNavigation = signal<FacilityCardNavigation>({ overflows: false, previous: false, next: false });
-  protected readonly shareUrl = signal('');
+  protected readonly shareUrl = new URL('/#about', siteOrigin).href;
+  protected readonly socialShareLinks = [
+    { name: 'WhatsApp', href: 'https://wa.me/?' + new URLSearchParams({ text: 'Discover Mar Thoma Dhyanatheeram ' + this.shareUrl }) },
+    { name: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: this.shareUrl }) },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url: this.shareUrl }) },
+    { name: 'X', href: 'https://x.com/intent/tweet?' + new URLSearchParams({ text: 'Discover Mar Thoma Dhyanatheeram', url: this.shareUrl }) },
+  ];
   protected readonly shareStatus = signal('');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -267,7 +390,6 @@ export class Home {
   }
 
   protected showShare(): void {
-    this.shareUrl.set(new URL('#about', window.location.href).href);
     this.shareStatus.set('');
     this.shareLinkDetails().nativeElement.open = false;
     this.aboutShare().nativeElement.showModal();
@@ -275,7 +397,7 @@ export class Home {
 
   protected async copyShareUrl(input: HTMLInputElement, details: HTMLDetailsElement): Promise<void> {
     try {
-      await navigator.clipboard.writeText(this.shareUrl());
+      await navigator.clipboard.writeText(this.shareUrl);
       this.shareStatus.set('Link copied. Ready to share.');
     } catch {
       this.shareStatus.set('Copy the selected link to share it.');
@@ -352,6 +474,10 @@ export class Home {
 
   protected selectExperience(index: number): void {
     this.selectExperienceEntry?.(index, true);
+  }
+
+  protected selectExperienceCardPhoto(experienceIndex: number, photoIndex: number): void {
+    this.selectedExperienceCardPhotos.update(selection => ({ ...selection, [experienceIndex]: photoIndex }));
   }
 
   private observeExperienceCarousel(carousel: HTMLElement, images: HTMLElement): () => void {
