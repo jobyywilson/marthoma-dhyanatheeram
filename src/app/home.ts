@@ -307,7 +307,6 @@ export class Home {
   private readonly stayCards = viewChild<ElementRef<HTMLElement>>('stayCards');
   private readonly gatherCards = viewChild<ElementRef<HTMLElement>>('gatherCards');
   private readonly aboutShare = viewChild.required<ElementRef<HTMLDialogElement>>('aboutShare');
-  private readonly shareLinkDetails = viewChild.required<ElementRef<HTMLDetailsElement>>('shareLinkDetails');
 
   constructor() {
     // Reconnect observers and timers when template updates replace queried elements.
@@ -391,18 +390,16 @@ export class Home {
 
   protected showShare(): void {
     this.shareStatus.set('');
-    this.shareLinkDetails().nativeElement.open = false;
     this.aboutShare().nativeElement.showModal();
   }
 
-  protected async copyShareUrl(input: HTMLInputElement, details: HTMLDetailsElement): Promise<void> {
+  protected async copyShareUrl(input: HTMLInputElement): Promise<void> {
     try {
       await navigator.clipboard.writeText(this.shareUrl);
       this.shareStatus.set('Link copied. Ready to share.');
     } catch {
       this.shareStatus.set('Copy the selected link to share it.');
       if (this.aboutShare().nativeElement.open) {
-        details.open = true;
         input.focus();
         input.select();
       }
