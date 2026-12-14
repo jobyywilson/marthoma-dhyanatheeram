@@ -6,12 +6,30 @@ const photoInterval = 7000;
 const experiencePhotoInterval = 7000;
 const facilityPhotoInterval = 5000;
 
-const deluxeAndPremiumAmenities = [
-  'Tea and coffee maker',
+const privateRoomFeatures = [
+  'Private balcony',
+  'Lake-facing views',
+  'Outdoor seating',
+  'Scenic surroundings',
+  'Complimentary breakfast',
+] as const;
+
+const privateRoomFacilities = [
+  'Lift access',
+  'Comfortable air-conditioned rooms',
+  'Modern attached bathrooms',
+  'LED Smart TV',
   'Free Wi-Fi',
-  'Valet parking',
-  'Extra bed available',
-  'Spacious bathroom',
+  'Electric kettle',
+  'Tea and coffee-making facilities',
+  'Telephone',
+  'Charging points',
+  'Reading lights',
+  'Wardrobe',
+  'Luggage rack',
+  'Dressing table with mirror',
+  '24-hour hot and cold water',
+  'Fresh towels and toiletries',
 ] as const;
 
 type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boolean };
@@ -19,8 +37,15 @@ type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boo
 type StayRoomDetails = {
   name: string;
   description: string;
+  cardSummary?: string;
   climate?: string;
+  bed?: string;
+  floor?: string;
+  view?: string;
+  variants?: readonly { name: string; capacity: number }[];
   amenities: readonly string[];
+  features?: readonly string[];
+  facilities?: readonly string[];
 };
 
 type FacilityPhotoGallery = {
@@ -54,42 +79,53 @@ type ExperienceEntry = {
   host: { style: 'display: block' },
 })
 export class Home {
-  protected readonly roomTypes = [
+  protected readonly roomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] = [
 
     {
-      name: 'Deluxe Rooms', climate: 'AC', description: 'Unwind in an air-conditioned room with a queen bed and a balcony overlooking the lake.',
-      amenities: deluxeAndPremiumAmenities,
+      name: 'Deluxe Rooms', climate: 'AC', bed: 'Queen bed', floor: 'First floor',
+      description: 'An air-conditioned room on the first floor with a queen bed and a private balcony.',
+      amenities: [],
+      features: privateRoomFeatures.filter(feature => feature !== 'Lake-facing views'),
+      facilities: privateRoomFacilities,
       photos: [
         { src: 'assets/deluxe-room-1.jpg', alt: 'Deluxe room with a double bed, air conditioning, curtained window and wall-mounted TV', caption: 'Deluxe room' },
         { src: 'assets/deluxe-room-2.jpg', alt: 'TV, wardrobe and desk in the Deluxe room', caption: 'TV, wardrobe & desk' },
-        { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
       ],
     },
     {
-      name: 'Premium Rooms', climate: 'AC', description: 'An air-conditioned room with a queen bed, a lake-view balcony and a spacious attached bathroom.',
-      amenities: deluxeAndPremiumAmenities,
+      name: 'Premium Suite', climate: 'AC', bed: 'Queen bed', view: 'Lake-view balcony',
+      cardSummary: 'An air-conditioned suite with a queen bed, guest lounge and lake-view balcony.',
+      description: 'An air-conditioned suite with a queen bed, a guest lounge, a lake-view balcony and a spacious attached bathroom.',
+      amenities: [],
+      features: [...privateRoomFeatures, 'Visiting room (guest lounge)'],
+      facilities: privateRoomFacilities,
       photos: [
-        { src: 'assets/premium-room-1.jpg', alt: 'Premium room double bed with white linen, wooden headboard and kettle', caption: 'Premium room' },
-        { src: 'assets/premium-room-2.jpg', alt: 'Another view of the Premium room double bed and bedside tea and coffee facilities', caption: 'A closer look inside' },
-        { src: 'assets/premium-bathroom.jpg', alt: 'Premium room attached bathroom with shower fittings, toilet and washbasin', caption: 'Attached bathroom' },
+        { src: 'assets/premium-room-1.jpg', alt: 'Premium Suite double bed with white linen, wooden headboard and kettle', caption: 'Premium Suite' },
+        { src: 'assets/premium-room-2.jpg', alt: 'Another view of the Premium Suite double bed and bedside tea and coffee facilities', caption: 'A closer look inside' },
+        { src: 'assets/premium-bathroom.jpg', alt: 'Premium Suite attached bathroom with shower fittings, toilet and washbasin', caption: 'Attached bathroom' },
         { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
+        { src: 'assets/guest-lounge.jpg', alt: 'Premium Suite guest lounge with cushioned wooden chairs, a large table and curtained windows', caption: 'Guest lounge' },
+        { src: 'assets/guest-lounge-table.webp', alt: 'Cushioned wooden chairs around a glass-topped table in the Premium Suite guest lounge', caption: 'Guest lounge seating' },
       ],
     },
     {
-      name: 'Dormitory', climate: 'AC & non-AC options', description: 'Shared accommodation with individual single beds.',
-      amenities: ['Single beds', 'AC & non-AC options'],
+      name: 'Super Deluxe Room', climate: 'AC', floor: 'Second floor', view: 'Wide lake view',
+      description: 'An air-conditioned room on the second floor with a wide view of the lake.',
+      amenities: [],
+      features: [...privateRoomFeatures.filter(feature => feature !== 'Lake-facing views'), 'Wide view of the lake'],
+      facilities: privateRoomFacilities,
+      photos: [{ src: 'assets/super-deluxe-room.jpg', alt: 'Super Deluxe Room with a white-linen bed, wooden headboard and tea and coffee facilities', caption: 'Super Deluxe Room' }],
+    },
+    {
+      name: 'Dormitory', climate: 'AC & non-AC options',
+      description: 'Group accommodation with AC and non-AC dormitories. Each has a wardrobe, a long mirror and two attached bathrooms.',
+      variants: [{ name: 'AC', capacity: 25 }, { name: 'Non-AC', capacity: 50 }],
+      amenities: ['Wardrobe', 'Long mirror', 'Two attached bathrooms per dormitory', 'Lift access'],
       photos: [
         { src: 'assets/non-ac-dormitory.jpg', alt: 'Non-AC dormitory with multiple wooden single beds, red bedding and a curtained window', caption: 'Non-AC Dormitory' },
       ],
     },
   ];
-  protected readonly loungeGallery: FacilityPhotoGallery = {
-    name: 'Guest Lounge',
-    photos: [
-      { src: 'assets/guest-lounge.jpg', alt: 'Guest lounge with cushioned wooden chairs, a large table and a seating area beside curtained windows', caption: 'Guest Lounge overview' },
-      { src: 'assets/guest-lounge-table.webp', alt: 'Cushioned wooden chairs around a glass-topped table in the Guest Lounge', caption: 'Guest Lounge table and seating' },
-    ],
-  };
   protected readonly conferenceGallery: FacilityPhotoGallery = {
     name: 'Conference & Meeting Facilities',
     photos: [
@@ -99,22 +135,31 @@ export class Home {
   };
   protected readonly selectedFacilityGallery = signal<FacilityPhotoGallery>(this.roomTypes[0]);
   protected readonly selectedFacilityPhoto = signal(0);
-  protected readonly royalFamilySuite: StayRoomDetails = {
+  protected readonly royalFamilySuite: StayRoomDetails & FacilityPhotoGallery = {
     name: 'Royal Family Suite',
-    description: 'A suite for families staying together.',
+    photos: [{ src: 'assets/royal-family-suite.jpg', alt: 'Royal Family Suite with a bed, wardrobe with mirror, desk and wall-mounted television', caption: 'Royal Family Suite' }],
+    description: 'A two-room family suite for four guests, with two extra beds available.',
     amenities: ['Sleeps 4 guests', '2 extra beds available'],
+    features: ['Two rooms', ...privateRoomFeatures],
+    facilities: privateRoomFacilities,
   };
   protected readonly selectedRoomDetails = signal<StayRoomDetails | null>(null);
 
+  protected openDialog(dialog: HTMLDialogElement): void {
+    dialog.showModal();
+    const body = dialog.querySelector<HTMLElement>('.dialog-body');
+    if (body) body.scrollTop = 0;
+  }
+
   protected openRoomDetails(dialog: HTMLDialogElement, room: StayRoomDetails): void {
     this.selectedRoomDetails.set(room);
-    dialog.showModal();
+    this.openDialog(dialog);
   }
 
   protected openFacilityGallery(dialog: HTMLDialogElement, gallery: FacilityPhotoGallery): void {
     this.selectedFacilityGallery.set(gallery);
     this.selectedFacilityPhoto.set(0);
-    dialog.showModal();
+    this.openDialog(dialog);
   }
 
   protected moveFacilityGalleryPhoto(direction: number): void {
@@ -175,12 +220,17 @@ export class Home {
       summary: 'Enjoy boat rides and experience Kerala’s unique backwaters.',
       details: ['A lakeside jetty is also available.'],
       photo: {
-        src: 'assets/ashtamudi-covered-boat.webp',
-        alt: 'A covered passenger boat on the lake with a palm-lined shore in the distance',
-        width: 1600, height: 1069, position: '55% 65%',
-        location: 'Ashtamudi', caption: 'A boat ride on the lake',
+        src: 'assets/ashtamudi-boat-reflection.jpg',
+        alt: 'A covered boat reflected in the calm waters of Ashtamudi Lake beneath a clear sky',
+        width: 1152, height: 2048, position: '50% 52%',
+        location: 'Ashtamudi', caption: 'Still waters of Ashtamudi',
       },
       additionalPhotos: [
+        {
+          src: 'assets/ashtamudi-covered-boat.webp',
+          alt: 'A covered passenger boat on the lake with a palm-lined shore in the distance',
+          width: 1600, height: 1069, position: '55% 65%', caption: 'A boat ride on the lake',
+        },
         {
           src: 'assets/ashtamudi-boat-passengers.webp',
           alt: 'Passengers seated along both sides of the covered boat',
@@ -207,6 +257,13 @@ export class Home {
         width: 1122, height: 1402, position: '50% 53%',
         location: 'Munroe Island', caption: 'Mangrove canoe ride',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/munroe-island-mangrove-visitors.jpg',
+          alt: 'Visitors gathered among mangrove trees beneath the Munroe Island Elephant Mangrove Cave sign',
+          width: 2048, height: 1152, position: '50% 45%', caption: 'Exploring the mangroves together',
+        },
+      ],
     },
     {
       title: 'Prayer & Reflection Spaces',
@@ -390,7 +447,7 @@ export class Home {
 
   protected showShare(): void {
     this.shareStatus.set('');
-    this.aboutShare().nativeElement.showModal();
+    this.openDialog(this.aboutShare().nativeElement);
   }
 
   protected async copyShareUrl(input: HTMLInputElement): Promise<void> {
