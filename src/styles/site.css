@@ -423,6 +423,16 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
 .boat-times { display: flex; flex-wrap: wrap; gap: .5rem 0; margin: 0; padding: 0; list-style: none; }
 .boat-times li { padding: .25rem .8rem; border-left: 1px solid var(--line); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .boat-times li:first-child { padding-left: 0; border-left: 0; }
+@media (min-width: 900px) {
+  .arrival-guide { max-width: 64rem; margin-inline: auto; padding: 1.25rem 1.75rem; }
+  .arrival-heading { margin-bottom: 1rem; }
+  .arrival-jetties { max-width: 54rem; margin-inline: auto; gap: .25rem 3rem; }
+  .arrival-island-scene { width: min(100%, 28rem); }
+  .arrival-island { margin-top: -.75rem; margin-bottom: -.5rem; }
+  .arrival-by-boat { padding-top: .25rem; }
+  .arrival-boarding-point { margin-top: .25rem; }
+  .arrival-speedboat { margin-top: .5rem; padding-block: .5rem; }
+}
 @media (max-width: 600px) {
   .arrival-heading { margin-bottom: 1rem; }
   .arrival-guide { padding: 1rem; border-radius: 1.25rem .5rem; }

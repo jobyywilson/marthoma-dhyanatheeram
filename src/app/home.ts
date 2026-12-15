@@ -183,6 +183,29 @@ export class Home {
   protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, nestled on the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
   protected readonly experienceEntries: readonly ExperienceEntry[] = [
     {
+      title: 'Explore Ashtamudi Lake',
+      summary: 'Enjoy boat rides and experience Kerala’s unique backwaters.',
+      details: ['A lakeside jetty is also available.'],
+      photo: {
+        src: 'assets/ashtamudi-boat-reflection.jpg',
+        alt: 'A covered boat reflected in the calm waters of Ashtamudi Lake beneath a clear sky',
+        width: 1152, height: 2048, position: '50% 52%',
+        location: 'Ashtamudi', caption: 'Still waters of Ashtamudi',
+      },
+      additionalPhotos: [
+        {
+          src: 'assets/ashtamudi-covered-boat.webp',
+          alt: 'A covered passenger boat on the lake with a palm-lined shore in the distance',
+          width: 1600, height: 1069, position: '55% 65%', caption: 'A boat ride on the lake',
+        },
+        {
+          src: 'assets/ashtamudi-boat-passengers.webp',
+          alt: 'Passengers seated along both sides of the covered boat',
+          width: 1600, height: 1069, caption: 'Guests aboard',
+        },
+      ],
+    },
+    {
       title: 'Retreat Grounds',
       details: ['The landscaped entrance to Mar Thoma Dhyanatheeram.'],
       photo: {
@@ -212,29 +235,6 @@ export class Home {
           src: 'assets/ashtamudi-canoe-and-flowers.webp',
           alt: 'A canoe on Ashtamudi Lake framed by pink flowers',
           width: 1504, height: 1004, caption: 'A quiet moment on Ashtamudi Lake',
-        },
-      ],
-    },
-    {
-      title: 'Explore Ashtamudi Lake',
-      summary: 'Enjoy boat rides and experience Kerala’s unique backwaters.',
-      details: ['A lakeside jetty is also available.'],
-      photo: {
-        src: 'assets/ashtamudi-boat-reflection.jpg',
-        alt: 'A covered boat reflected in the calm waters of Ashtamudi Lake beneath a clear sky',
-        width: 1152, height: 2048, position: '50% 52%',
-        location: 'Ashtamudi', caption: 'Still waters of Ashtamudi',
-      },
-      additionalPhotos: [
-        {
-          src: 'assets/ashtamudi-covered-boat.webp',
-          alt: 'A covered passenger boat on the lake with a palm-lined shore in the distance',
-          width: 1600, height: 1069, position: '55% 65%', caption: 'A boat ride on the lake',
-        },
-        {
-          src: 'assets/ashtamudi-boat-passengers.webp',
-          alt: 'Passengers seated along both sides of the covered boat',
-          width: 1600, height: 1069, caption: 'Guests aboard',
         },
       ],
     },
