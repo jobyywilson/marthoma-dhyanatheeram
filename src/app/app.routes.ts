@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Accommodation } from './accommodation';
 import { Home } from './home';
+import { Inauguration } from './inauguration';
 import { Leadership } from './leadership';
 
 export const routes: Routes = [
@@ -13,6 +14,11 @@ export const routes: Routes = [
     path: 'accommodation', component: Accommodation,
     title: 'Accommodation in Kollam | Mar Thoma Dhyanatheeram',
     data: { canonicalPath: '/accommodation/', description: 'Explore lakeside rooms, family suites and dormitories at Mar Thoma Dhyanatheeram on Perungalam Island, Kollam. Enquire about your stay.' },
+  },
+  {
+    path: 'inauguration', component: Inauguration,
+    title: 'Inauguration | Mar Thoma Dhyanatheeram',
+    data: { canonicalPath: '/inauguration/', description: 'Cut the ribbon to launch the Mar Thoma Dhyanatheeram website.', noindex: true, inauguration: true },
   },
   {
     path: 'leadership', component: Leadership,

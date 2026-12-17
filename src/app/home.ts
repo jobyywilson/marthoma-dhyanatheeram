@@ -73,7 +73,7 @@ export class Home {
     this.currentRestaurantPhoto.update(index => (index + direction + this.restaurantPhotos.length) % this.restaurantPhotos.length);
   }
 
-  protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, nestled on the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
+  protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, Thiruvananthapuram - Kollam Diocese nestled in the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
   protected readonly experienceEntries: readonly ExperienceEntry[] = [
     {
       title: 'Explore Ashtamudi Lake',

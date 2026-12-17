@@ -8,6 +8,7 @@ const serverConfig = mergeApplicationConfig(appConfig, {
   providers: [provideServerRendering(withRoutes([
     { path: '', renderMode: RenderMode.Prerender },
     { path: 'accommodation', renderMode: RenderMode.Prerender },
+    { path: 'inauguration', renderMode: RenderMode.Prerender },
     { path: 'leadership', renderMode: RenderMode.Prerender },
   ]))],
 });

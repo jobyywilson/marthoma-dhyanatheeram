@@ -34,6 +34,23 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  app-root.inauguration-arrival::after {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: #082f34;
+    content: "";
+    pointer-events: none;
+    animation: inauguration-reveal-home .72s ease-out both;
+  }
+}
+
+@keyframes inauguration-reveal-home {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 .floating-whatsapp { position: fixed; z-index: 50; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid white; border-radius: 50%; background: #128c4b; color: white; box-shadow: 0 4px 16px rgba(0,0,0,.22); }
 /* The halo expands independently so the button and its tap target stay still. */
 .floating-whatsapp::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none; animation: whatsapp-pulse 1.4s ease-out infinite; }
@@ -375,14 +392,22 @@ body:has(.info-dialog[open]) { overflow: hidden; }
 .leadership-page .leadership-people + .leadership-people { margin-top: clamp(4rem, 9vw, 8rem); }
 .leadership .display { margin: 0; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.15; text-wrap: balance; }
 .leadership-people { --leader-columns: 4; --leader-gap: clamp(3rem, 12vw, 12rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem var(--leader-gap); margin: 1.75rem 0 0; padding: 0; list-style: none; }
-.leadership-people:is(.leadership-bishops, .leadership-clergy) { --leader-columns: 2; max-width: 60rem; margin-inline: auto; }
+.leadership-people.leadership-bishops { --leader-columns: 2; max-width: 60rem; margin-inline: auto; }
 .leadership-people.leadership-stewards { --leader-columns: 3; max-width: 80rem; margin-inline: auto; }
 .leader-card { display: flex; flex-direction: column; align-items: stretch; flex: 0 0 calc((100% - (var(--leader-columns) - 1) * var(--leader-gap)) / var(--leader-columns)); gap: 1rem; min-width: 0; text-align: left; }
 .leader-portrait { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: .375rem; background: #e5f2ed; object-fit: cover; object-position: 50% 25%; }
+.leadership-stewards .leader-portrait { background: linear-gradient(135deg, #6994b6, #75a0c0); }
 .leader-placeholder { display: grid; place-items: center; background: #dcece5; color: var(--ink-2); font: 400 2.25rem/1 var(--serif); letter-spacing: .04em; }
 .leader-copy { min-width: 0; }
 .leader-copy h3 { margin: 0; color: var(--ink-2); font: 700 clamp(.875rem, 1.45vw, 1.25rem)/1.35 var(--sans); overflow-wrap: anywhere; }
 .leader-copy p { margin: .375rem 0 0; color: #657071; font-size: clamp(.75rem, 1.2vw, 1.0625rem); line-height: 1.45; overflow-wrap: anywhere; }
+
+.google-reviews { margin-top: 1.5rem; }
+.google-reviews a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; min-height: 2.75rem; color: var(--ink-2); font-size: .9375rem; text-decoration: none; }
+.google-reviews a:hover { text-decoration: underline; }
+.google-reviews a:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+.google-reviews-star { color: #926212; }
+.google-reviews time { display: block; color: #496468; font-size: .8125rem; }
 
 .location { display: block; background: #fff; }
 .location .display { margin-bottom: 1.5rem; font-size: clamp(2rem, 3.5vw, 3.5rem); }
@@ -661,8 +686,13 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
   .leadership-people { --leader-columns: 3; }
 }
 
+@media (min-width: 900px) {
+  .leadership-page .leader-card { max-width: 15rem; }
+}
+
 @media (max-width: 600px) {
   .leadership-people { --leader-columns: 2; --leader-gap: 2rem; row-gap: 2rem; }
+  .leadership-people.leadership-stewards { --leader-columns: 2; }
   .leader-card { gap: .75rem; }
 }
 

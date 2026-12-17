@@ -1,0 +1,67 @@
+<section class="ceremony" [class.ribbon-cut]="cutting()" aria-labelledby="inauguration-title">
+  <div class="ceremony-heading">
+    <div class="ceremony-branding">
+      <img class="ceremony-brand" src="assets/dhyanatheeram-logo-small.webp" alt="Mar Thoma Dhyanatheeram" width="650" height="218">
+      <p class="ceremony-credit">
+        <strong>Diocesan Media</strong>
+        <span>Mar Thoma Church, Thiruvananthapuram - Kollam</span>
+      </p>
+    </div>
+    <h1 id="inauguration-title">Inauguration</h1>
+  </div>
+
+  <button class="ribbon" type="button" aria-label="Cut the ribbon" aria-keyshortcuts="Space" [disabled]="cutting()" (click)="cutRibbon()">
+    <svg class="ribbon-half ribbon-left" viewBox="0 0 720 112" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ceremony-satin" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#650b12"></stop>
+          <stop offset=".14" stop-color="#ac2c2c"></stop>
+          <stop offset=".27" stop-color="#bd3e34"></stop>
+          <stop offset=".48" stop-color="#941a20"></stop>
+          <stop offset=".72" stop-color="#6d111a"></stop>
+          <stop offset=".91" stop-color="#a62928"></stop>
+          <stop offset="1" stop-color="#560f17"></stop>
+        </linearGradient>
+      </defs>
+      <path class="ribbon-fabric" d="M0 46C143 44 271 44 385 40C459 37 565 35 658 36C681 36 700 36 720 36L720 79C700 79 683 79 656 79C563 78 466 80 383 83C271 87 136 88 0 89Z" fill="url(#ceremony-satin)" stroke="#58161d" stroke-width="1.5"></path>
+      <path d="M0 58C138 57 276 56 385 52S573 48 720 48" fill="none" stroke="#ff9b7e" stroke-opacity=".27" stroke-width="4"></path>
+    </svg>
+    <svg class="ribbon-half ribbon-right" viewBox="0 0 720 112" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ribbon-fabric" d="M720 29C577 44 449 44 335 40C261 37 155 35 62 36C39 36 20 36 0 36L0 79C20 79 37 79 64 79C157 78 254 80 337 83C449 87 584 88 720 73Z" fill="url(#ceremony-satin)" stroke="#58161d" stroke-width="1.5"></path>
+      <path d="M0 48C145 48 231 48 335 52S563 53 720 41" fill="none" stroke="#ff9b7e" stroke-opacity=".27" stroke-width="4"></path>
+    </svg>
+    <svg class="ceremony-shears" viewBox="0 0 180 164" aria-hidden="true">
+      <defs>
+        <linearGradient id="ceremony-steel">
+          <stop stop-color="#838e8e"></stop>
+          <stop offset=".48" stop-color="#fffdf5"></stop>
+          <stop offset=".64" stop-color="#e5e9df"></stop>
+          <stop offset="1" stop-color="#a9b4b0"></stop>
+        </linearGradient>
+        <linearGradient id="ceremony-handle">
+          <stop stop-color="#29363b"></stop>
+          <stop offset=".32" stop-color="#809197"></stop>
+          <stop offset=".46" stop-color="#eef2ed"></stop>
+          <stop offset=".65" stop-color="#9ca8a7"></stop>
+          <stop offset="1" stop-color="#3a484e"></stop>
+        </linearGradient>
+      </defs>
+      <g class="shears-arm shears-left">
+        <path d="M84 98 81 51Q81 22 89 7 99 38 97 78L96 95Z" fill="url(#ceremony-steel)" stroke="#657374" stroke-width="1.2"></path>
+        <path d="M90 14Q94 55 92 82" fill="none" stroke="#fffdf5" stroke-width="1.5"></path>
+        <path d="M92 91 97 118" stroke="url(#ceremony-handle)" stroke-width="10" stroke-linecap="round"></path>
+        <ellipse cx="99" cy="135" rx="12" ry="18" transform="rotate(-8 99 135)" fill="none" stroke="url(#ceremony-handle)" stroke-width="9"></ellipse>
+      </g>
+      <g class="shears-arm shears-right">
+        <path d="M84 95 83 71Q83 30 91 7 100 29 100 54L96 98Z" fill="url(#ceremony-steel)" stroke="#657374" stroke-width="1.2"></path>
+        <path d="M95 18Q98 50 94 79" fill="none" stroke="#fffdf5" stroke-width="1.5"></path>
+        <path d="M88 91 83 118" stroke="url(#ceremony-handle)" stroke-width="10" stroke-linecap="round"></path>
+        <ellipse cx="81" cy="135" rx="12" ry="18" transform="rotate(8 81 135)" fill="none" stroke="url(#ceremony-handle)" stroke-width="9"></ellipse>
+      </g>
+      <circle cx="90" cy="91" r="5" fill="#bdc6c4" stroke="#455358" stroke-width="1.2"></circle>
+      <path d="m88 92 4-2" stroke="#39464c" stroke-width="1.2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <p class="sr-only" role="status">{{ cutting() ? "Opening the website..." : "" }}</p>
+</section>

@@ -7,11 +7,16 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
-  host: { '(document:keydown.escape)': 'closeMenuOnEscape()' },
+  host: {
+    '(document:keydown.escape)': 'closeMenuOnEscape()',
+    '[class.inauguration-arrival]': 'inaugurationArrival()',
+  },
 })
 export class SiteShell {
   protected readonly scrolled = signal(false);
   protected readonly interiorPage = signal(false);
+  protected readonly inaugurationPage = signal(false);
+  protected readonly inaugurationArrival = signal(false);
   protected readonly menuOpen = signal(false);
   protected readonly year = signal(new Date().getFullYear());
 
@@ -20,14 +25,16 @@ export class SiteShell {
   private readonly router = inject(Router);
   private readonly seo = inject(Seo);
   private readonly siteHeader = viewChild<ElementRef<HTMLElement>>('siteHeader');
-  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
   constructor() {
     inject(ViewportScroller).setOffset(() => [0, (this.siteHeader()?.nativeElement.offsetHeight ?? 72) + 12]);
     const navigation = this.router.events.subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
+      this.inaugurationArrival.set(this.router.currentNavigation()?.extras.info === 'inauguration-launch');
       const page = this.router.routerState.snapshot.root.firstChild;
       this.interiorPage.set(page?.routeConfig?.path !== '');
+      this.inaugurationPage.set(page?.data['inauguration'] === true);
       const description = page?.data['description'];
       if (typeof description === 'string') this.seo.update(page?.title ?? 'Mar Thoma Dhyanatheeram', description, page?.data['canonicalPath'] ?? '/', page?.data['noindex'] === true);
       this.setMenuOpen(false);
@@ -62,7 +69,7 @@ export class SiteShell {
   protected closeMenuOnEscape(): void {
     if (!this.menuOpen()) return;
     this.setMenuOpen(false);
-    this.menuButton().nativeElement.focus();
+    this.menuButton()?.nativeElement.focus();
   }
 
   private setMenuOpen(open: boolean): void {

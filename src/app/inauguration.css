@@ -1,0 +1,187 @@
+:host { display: block; }
+
+.ceremony {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4rem) 1.25rem;
+  background: #082f34 url("/assets/dhyanatheeram-from-the-lake.webp") center 55% / cover no-repeat;
+  color: #fff9e9;
+  text-align: center;
+}
+
+.ceremony::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #062b2fe8, #062b2f83 50%, #05262ae8);
+  content: "";
+  transition: opacity .65s ease;
+}
+
+.ceremony-heading { align-self: end; padding-bottom: clamp(1.5rem, 6vh, 4.75rem); }
+.ceremony-heading h1 {
+  max-width: 22ch;
+  margin: 0 auto;
+  font: 400 clamp(2.8rem, 6.5vw, 6.5rem)/1 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  text-shadow: 0 .15rem 1.2rem #051f24;
+}
+.ceremony-branding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 2.6vw, 2rem);
+  max-width: 49rem;
+  margin: 0 auto clamp(.65rem, 2vw, 1.45rem);
+}
+.ceremony-brand {
+  display: block;
+  width: clamp(7.25rem, 27vw, 20rem);
+  min-width: 0;
+  height: auto;
+  filter: drop-shadow(0 .15rem .55rem #051f24a0);
+}
+.ceremony-credit {
+  min-width: 0;
+  margin: 0;
+  padding-inline-start: clamp(.75rem, 2.6vw, 2rem);
+  border-inline-start: 1px solid #ffe5a966;
+  color: #fff5db;
+  font-size: clamp(.75rem, 1.4vw, 1.12rem);
+  line-height: 1.45;
+  text-align: left;
+  text-shadow: 0 .1rem .65rem #051f24;
+}
+.ceremony-credit strong, .ceremony-credit span { display: block; }
+.ceremony-credit strong { color: #ffe5a9; font-weight: 700; }
+
+.ribbon {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 2.5rem);
+  height: clamp(4.6rem, 10vw, 8.25rem);
+  margin-inline: -1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ribbon:focus-visible { outline: 2px solid #fff9e9; outline-offset: -4px; }
+.ribbon:disabled { cursor: default; }
+
+.ribbon-half {
+  position: absolute;
+  inset-block: 0;
+  display: block;
+  width: 50.15%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 .5rem .55rem #061c2275);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.ribbon-left { left: 0; transform-origin: 5% 42%; }
+.ribbon-right { right: 0; transform-origin: 95% 42%; }
+
+.ceremony-shears {
+  --shears-rest-x: clamp(2.6rem, 18vw, 13rem);
+  position: absolute;
+  z-index: 2;
+  top: 53%;
+  left: 50%;
+  width: clamp(7.5rem, 15vw, 12rem);
+  height: auto;
+  filter: drop-shadow(0 .35rem .45rem #160b0a99);
+  transform: translate(calc(-50% + var(--shears-rest-x)), 34%) rotate(-72deg);
+}
+.shears-arm { transform-origin: 90px 91px; }
+.shears-left { transform: rotate(-31deg); }
+.shears-right { transform: rotate(31deg); }
+
+.ribbon-cut::before { opacity: .63; transition-delay: .91s; }
+.ribbon-cut .ceremony-shears { animation: shears-cut 1.85s ease both; }
+.ribbon-cut .shears-left { animation: close-left .23s .65s ease-in both; }
+.ribbon-cut .shears-right { animation: close-right .23s .65s ease-in both; }
+.ribbon-cut .ribbon-half { animation: fabric-release 1.42s .91s ease-in both; }
+.ribbon-cut .ribbon-half > path:not(.ribbon-fabric) { animation: soften-highlight .25s .61s ease-out both; }
+.ribbon-cut .ribbon-left .ribbon-fabric { animation: cut-left 1.68s .65s both; }
+.ribbon-cut .ribbon-right .ribbon-fabric { animation: cut-right 1.68s .67s both; }
+
+@keyframes shears-cut {
+  0% { opacity: 1; transform: translate(calc(-50% + var(--shears-rest-x)), 34%) rotate(-72deg); }
+  34%, 46% { opacity: 1; transform: translate(-34%, -47%) rotate(-81deg); }
+  55% { opacity: 1; transform: translate(-37%, -47%) rotate(-81deg); }
+  100% { opacity: 0; transform: translate(-9%, -65%) rotate(-96deg); }
+}
+@keyframes close-left { to { transform: rotate(-2deg); } }
+@keyframes close-right { to { transform: rotate(2deg); } }
+
+@keyframes fabric-release {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes soften-highlight { to { opacity: 0; } }
+@keyframes cut-left {
+  0% { d: path("M0 46C143 44 271 44 385 40C459 37 565 35 658 36C681 36 700 36 720 36L720 79C700 79 683 79 656 79C563 78 466 80 383 83C271 87 136 88 0 89Z"); }
+  14% { d: path("M0 46C152 41 280 44 390 43C478 42 570 51 632 58C672 67 696 49 720 54L720 62C697 61 672 76 629 75C560 79 462 86 386 86C275 89 138 89 0 89Z"); }
+  43% { d: path("M0 46C147 41 275 44 378 52C464 57 507 45 585 56C628 63 645 100 621 115L641 130C687 117 669 71 608 53C544 29 468 82 377 88C272 96 127 87 0 89Z"); }
+  100% { d: path("M0 46C105 43 188 57 259 94C335 133 382 218 468 248C513 264 558 249 580 217L602 238C583 276 526 299 474 286C379 257 330 178 249 135C167 91 91 88 0 89Z"); }
+}
+@keyframes cut-right {
+  0% { d: path("M720 29C577 44 449 44 335 40C261 37 155 35 62 36C39 36 20 36 0 36L0 79C20 79 37 79 64 79C157 78 254 80 337 83C449 87 584 88 720 73Z"); }
+  14% { d: path("M720 29C568 41 440 44 330 43C242 42 150 51 88 58C48 67 24 49 0 54L0 62C23 61 48 76 91 75C160 79 258 86 334 86C445 89 582 89 720 73Z"); }
+  45% { d: path("M720 29C573 39 445 39 342 46C256 49 213 37 135 46C92 53 75 89 99 105L79 119C33 106 51 60 112 43C176 20 252 74 343 82C448 91 593 85 720 73Z"); }
+  100% { d: path("M720 29C615 39 532 50 461 85C385 121 338 205 252 232C207 246 162 230 140 197L118 217C137 256 194 281 246 270C341 244 390 167 471 126C553 85 629 85 720 73Z"); }
+}
+
+@keyframes inauguration-fade-out {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon-cut::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background: #082f34;
+    content: "";
+    pointer-events: none;
+    animation: inauguration-fade-out .42s 2.34s ease-in both;
+  }
+
+  .ceremony:not(.ribbon-cut) .ribbon-half {
+    animation: ribbon-sway 3.8s ease-in-out infinite;
+  }
+  .ceremony:not(.ribbon-cut) .ribbon-left {
+    --ribbon-sway: .65deg;
+    transform-origin: right 64%;
+  }
+  .ceremony:not(.ribbon-cut) .ribbon-right {
+    --ribbon-sway: -.65deg;
+    transform-origin: left 64%;
+  }
+}
+
+@keyframes ribbon-sway {
+  0%, 100% { transform: none; }
+  33% { transform: rotate(var(--ribbon-sway)) scaleY(1.025); }
+  68% { transform: rotate(calc(-.72 * var(--ribbon-sway))) scaleY(.987); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremony::before { transition: none; }
+  .ribbon-cut .ribbon-half, .ribbon-cut .ribbon-half > path, .ribbon-cut .ceremony-shears, .ribbon-cut .shears-arm {
+    animation: none;
+    opacity: 0;
+  }
+}
