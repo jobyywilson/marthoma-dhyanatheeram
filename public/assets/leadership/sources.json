@@ -44,8 +44,10 @@
     {
       "name": "Mr. Johnson Abraham",
       "displayRole": "Diocesan Treasurer",
-      "treatment": "initials placeholder",
-      "note": "No portrait confidently tied to this person was located in the bounded official-source search."
+      "treatment": "user-provided portrait",
+      "file": "johnson-abraham.webp",
+      "note": "Photo supplied by the user for the Diocesan Treasurer entry.",
+      "processing": "Resized without changing proportions and converted to WebP."
     },
     {
       "name": "Mr. Shinu Chacko",

@@ -7,8 +7,8 @@
     <div class="hero-shade"></div>
     <div class="hero-content">
       <p class="eyebrow">Perungalam Island · Ashtamudi Lake · Kollam</p>
-      <h1 id="hero-title">A lakeside spiritual retreat in Kollam.</h1>
-      <p class="hero-copy">Mar Thoma Dhyanatheeram welcomes you to Perungalam Island for prayer, quiet reflection and meaningful fellowship beside Ashtamudi Lake.</p>
+      <h1 id="hero-title">A lakeside retreat and public resort in Kollam.</h1>
+      <p class="hero-copy">Mar Thoma Dhyanatheeram welcomes you to Perungalam Island for relaxation, quiet reflection and meaningful fellowship beside Ashtamudi Lake.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#facilities-stay">Explore stays <span aria-hidden="true">↗</span></a>
         <a class="button button-quiet" href="#contact">Booking enquiries</a>
@@ -185,7 +185,10 @@
           </article>
           <article class="facility-card" aria-labelledby="gather-amphitheatre-title">
             <figure class="facility-card-photo">
-              <img src="assets/amphitheater-gathering.jpg" alt="A speaker addressing a seated gathering in the covered, open-sided amphitheater" loading="lazy" width="1504" height="1004">
+              <img [src]="amphitheaterGallery.photos[0].src" [alt]="amphitheaterGallery.photos[0].alt" loading="lazy" width="1448" height="1086">
+              <button class="restaurant-view-inside" type="button" aria-label="View Amphitheater photos" [title]="'View photos (' + amphitheaterGallery.photos.length + ')'" aria-haspopup="dialog" (click)="openFacilityGallery(facilityGallery, amphitheaterGallery)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 13l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
+              </button>
             </figure>
             <div class="facility-card-copy">
               <p class="facility-card-label">Open-air gatherings</p>

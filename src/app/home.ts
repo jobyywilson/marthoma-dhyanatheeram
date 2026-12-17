@@ -133,6 +133,13 @@ export class Home {
       { src: 'assets/retreat-exterior-evening.webp', alt: 'The illuminated retreat building framed by palms at dusk', caption: 'Retreat exterior at dusk' },
     ],
   };
+  protected readonly amphitheaterGallery: FacilityPhotoGallery = {
+    name: 'Amphitheater',
+    photos: [
+      { src: 'assets/amphitheater-stage-at-night.webp', alt: 'Curved red seating beside the outdoor amphitheater stage decorated with lights at night', caption: 'Amphitheater stage at night' },
+      { src: 'assets/amphitheater-seating-at-night.webp', alt: 'View from the amphitheater stage toward the red tiered seating under trees', caption: 'View of the tiered seating' },
+    ],
+  };
   protected readonly selectedFacilityGallery = signal<FacilityPhotoGallery>(this.roomTypes[0]);
   protected readonly selectedFacilityPhoto = signal(0);
   protected readonly royalFamilySuite: StayRoomDetails & FacilityPhotoGallery = {
