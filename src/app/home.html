@@ -36,47 +36,40 @@
   </section>
 
 
-  <section class="experience" id="vision" #experienceCarousel role="region" aria-roledescription="carousel" aria-labelledby="experience-title" aria-describedby="experience-instructions" tabindex="0">
-    <p class="sr-only" id="experience-instructions">Swipe horizontally or use the experience buttons to explore. When focused, use Left and Right arrow keys, Home or End.</p>
-    <div class="experience-image-wrap reveal" #experienceImages data-experience-swipe>
-      @for (entry of experienceEntries; track entry.title; let i = $index) {
-        <img [class.experience-image-overlay]="i > 0" [class.is-current]="currentExperiencePhoto() === i" [class.is-previous]="previousExperiencePhoto() === i" [attr.aria-hidden]="currentExperiencePhoto() !== i" [src]="entry.photo.src" [alt]="entry.photo.alt" loading="lazy" [width]="entry.photo.width" [height]="entry.photo.height" [style.object-position]="entry.photo.position ?? '50% 50%'" draggable="false">
-      }
-    </div>
-    <div class="experience-panel reveal">
-      <h2 id="experience-title">Room to pause,<br>pray and reconnect.</h2>
-      <div class="experience-content" data-experience-swipe>
-        <div class="experience-navigation">
-          <p class="experience-counter" aria-hidden="true"><span>{{ (currentExperiencePhoto() + 1).toString().padStart(2, '0') }}</span> / {{ experienceEntries.length.toString().padStart(2, '0') }}</p>
-          <div class="experience-dots" role="group" aria-label="Choose an experience">
-            @for (entry of experienceEntries; track entry.title; let i = $index) {
-              <button class="experience-dot" type="button" [class.is-current]="currentExperiencePhoto() === i" [attr.aria-current]="currentExperiencePhoto() === i ? 'true' : null" [attr.aria-label]="'Show ' + entry.title + ', ' + (i + 1) + ' of ' + experienceEntries.length" [attr.aria-controls]="'experience-story-' + i" [tabIndex]="currentExperiencePhoto() === i ? 0 : -1" (click)="selectExperience(i)"><span aria-hidden="true"></span></button>
-            }
-          </div>
-        </div>
-        <div class="experience-stories" aria-live="off">
-          @for (entry of experienceEntries; track entry.title; let i = $index) {
-            <article class="experience-story" [class.is-current]="currentExperiencePhoto() === i" [class.has-summary]="!!entry.summary" [id]="'experience-story-' + i" role="group" aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' of ' + experienceEntries.length" [attr.aria-hidden]="currentExperiencePhoto() !== i" [attr.inert]="currentExperiencePhoto() === i ? null : ''">
-              <h3 class="experience-entry-title">{{ entry.title }}</h3>
+  <section class="experience section" id="vision" aria-labelledby="experience-title">
+    <div class="experience-layout">
+      <h2 class="sr-only" id="experience-title">Experiences</h2>
+      <div class="experience-tiles">
+        @for (entry of featuredExperiences; track entry.title; let i = $index) {
+          <article class="experience-tile reveal" [style.--experience-tile-delay]="i * 250 + 'ms'">
+            <div class="experience-tile-copy">
+              <h3 [id]="'featured-experience-' + i">{{ entry.title }}</h3>
               @if (entry.summary) {
-                <p class="experience-summary">{{ entry.summary }}</p>
+                <p>{{ entry.summary }}</p>
               }
-              @for (detail of entry.details; track detail) {
-                <p class="experience-detail">{{ detail }}</p>
-              }
-            </article>
+            </div>
+            <div class="experience-tile-image">
+              <img [src]="entry.photo.src" [alt]="entry.photo.alt" [width]="entry.photo.width" [height]="entry.photo.height"
+                [style.object-position]="entry.photo.position ?? '50% 50%'" loading="lazy" decoding="async">
+            </div>
+            <button class="experience-tile-button" type="button" aria-haspopup="dialog" [attr.aria-labelledby]="'featured-experience-' + i"
+              [hidden]="!dialogsReady()" (click)="openExperience(allExperiences, i)">
+              <span class="experience-tile-arrow" aria-hidden="true">&#8599;</span>
+            </button>
+          </article>
+          @if (i === 0 && retreatGrounds; as grounds) {
+            <div class="experience-note reveal">
+              <h3>{{ grounds.details[0] }}</h3>
+              <p>{{ grounds.details[1] }}</p>
+            </div>
           }
-        </div>
+        }
       </div>
-      <div class="experience-actions">
-        <div class="experience-arrows" role="group" aria-label="Browse experiences">
-          <button type="button" aria-label="Previous experience" (click)="selectExperience(currentExperiencePhoto() - 1)"><span aria-hidden="true">←</span></button>
-          <button type="button" aria-label="Next experience" (click)="selectExperience(currentExperiencePhoto() + 1)"><span aria-hidden="true">→</span></button>
-        </div>
-        <button class="experience-view-all" type="button" aria-haspopup="dialog" (click)="openDialog(allExperiences)">View all experiences <span aria-hidden="true">↗</span></button>
+      <div class="experience-gallery-link">
+        <button class="experience-view-all" type="button" aria-haspopup="dialog" [hidden]="!dialogsReady()" (click)="openDialog(allExperiences)">
+          <span>View all experiences</span> <span aria-hidden="true">&#8599;</span>
+        </button>
       </div>
-      <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">{{ experienceAnnouncement() }}</p>
-
     </div>
   </section>
 
@@ -224,15 +217,6 @@
 
   <section class="location section" id="location" aria-labelledby="location-title">
     <h2 class="display" id="location-title">Location &amp; Directions</h2>
-    <div class="google-reviews">
-      <a href="https://www.google.com/maps?cid=7200858796972059770" target="_blank" rel="noopener noreferrer">
-        <span class="google-reviews-star" aria-hidden="true">&#9733;</span>
-        <strong>4.8 out of 5</strong>
-        <span>104 Google reviews</span>
-        <span aria-hidden="true">&#8599;</span>
-      </a>
-      <time datetime="2026-12-17">As of 17 Dec 2026</time>
-    </div>
     <div class="location-stage">
     <iframe class="location-map"
       title="Google Maps location of Mar Thoma Dhyanatheeram, Perungalam"
@@ -515,7 +499,7 @@
       @let photos = experienceCardPhotos[i];
       @let selected = selectedExperienceCardPhotos()[i] ?? 0;
       @let activePhoto = photos[selected];
-      <article class="all-experiences-card">
+      <article class="all-experiences-card" [id]="'experience-card-' + i" [attr.aria-labelledby]="'experience-card-title-' + i" tabindex="-1">
         <figure class="experience-card-photo" [id]="'experience-photos-' + i">
           <img [src]="activePhoto.src" [alt]="activePhoto.alt" [width]="activePhoto.width" [height]="activePhoto.height" [style.object-position]="activePhoto.position ?? '50% 50%'" [class.experience-photo-contrast]="activePhoto.enhanceContrast" loading="lazy">
           @if (photos.length > 1) {
@@ -532,7 +516,7 @@
           </div>
         }
         <div class="experience-card-copy">
-          <h3>{{ entry.title }}</h3>
+          <h3 [id]="'experience-card-title-' + i">{{ entry.title }}</h3>
           @if (entry.summary) { <p>{{ entry.summary }}</p> }
           @for (detail of entry.details; track detail) { <p>{{ detail }}</p> }
         </div>

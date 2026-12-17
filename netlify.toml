@@ -27,19 +27,7 @@
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
 
-# Friendly shortcuts to existing homepage sections; no additional pages.
-[[redirects]]
-  from = "/accommodation"
-  to = "/#facilities-stay"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/accommodation/"
-  to = "/#facilities-stay"
-  status = 301
-  force = true
-
+# Friendly shortcuts to existing homepage sections.
 [[redirects]]
   from = "/retreats"
   to = "/#facilities-gather"

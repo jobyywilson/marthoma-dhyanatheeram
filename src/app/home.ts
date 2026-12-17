@@ -6,7 +6,6 @@ import { siteOrigin } from './seo';
 import { royalFamilySuite, stayRoomTypes, type FacilityPhotoGallery } from './stay-rooms';
 
 const photoInterval = 7000;
-const experiencePhotoInterval = 7000;
 const facilityPhotoInterval = 5000;
 
 type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boolean };
@@ -123,6 +122,13 @@ export class Home {
         width: 1600, height: 1063,
         location: 'Perungalam', caption: 'Retreat walking paths',
       },
+      additionalPhotos: [
+        {
+          src: 'assets/island-village-walk-lakeside-swing.webp',
+          alt: 'A wooden swing beneath coconut palms with the lake visible beyond',
+          width: 1600, height: 1200, position: '55% 65%', caption: 'Wooden swing by the lake',
+        },
+      ],
     },
     {
       title: 'Children\u2019s Play Area',
@@ -177,12 +183,17 @@ export class Home {
       title: 'Meditation & Reflection Spaces',
       details: ['Peaceful environment for spiritual renewal'],
       photo: {
-        src: 'assets/prayer-reflection-spaces-optimized.webp',
-        alt: 'Red steps beneath trees beside a mural of praying hands',
-        width: 937, height: 1679, position: '50% 35%',
-        location: 'Perungalam', caption: 'Prayer steps',
+        src: 'assets/meditation-center-cross.webp',
+        alt: 'A stone cross beside a garden path and coconut palms at the Meditation Center',
+        width: 1504, height: 1004, position: '36% 50%',
+        location: 'Perungalam', caption: 'Meditation Center grounds',
       },
       additionalPhotos: [
+        {
+          src: 'assets/prayer-reflection-spaces-optimized.webp',
+          alt: 'Red steps beneath trees beside a mural of praying hands',
+          width: 937, height: 1679, position: '50% 35%', caption: 'Prayer steps',
+        },
         {
           src: 'assets/steps-to-prayer-garden.webp',
           alt: 'Red garden steps beside a scripture plaque and white flowers',
@@ -233,17 +244,9 @@ export class Home {
         },
       ],
     },
-    {
-      title: 'Meditation Center',
-      details: ['A Meditation Center set in peaceful natural surroundings.'],
-      photo: {
-        src: 'assets/meditation-center-cross.webp',
-        alt: 'A stone cross beside a garden path and coconut palms at the Meditation Center',
-        width: 1504, height: 1004, position: '36% 50%',
-        location: 'Perungalam', caption: 'Meditation Center grounds',
-      },
-    },
   ];
+  protected readonly featuredExperiences = this.experienceEntries.slice(0, 5);
+  protected readonly retreatGrounds = this.experienceEntries.find(entry => entry.title === 'Retreat Grounds');
   protected readonly experienceCardPhotos: readonly (readonly ExperiencePhoto[])[] = this.experienceEntries.map(
     entry => [entry.photo, ...(entry.additionalPhotos ?? [])],
   );
@@ -251,9 +254,6 @@ export class Home {
   protected readonly dialogsReady = signal(false);
   protected readonly currentSlide = signal(0);
   protected readonly previousSlide = signal(-1);
-  protected readonly currentExperiencePhoto = signal(0);
-  protected readonly previousExperiencePhoto = signal(-1);
-  protected readonly experienceAnnouncement = signal('');
   protected readonly currentConferencePhoto = signal(0);
   protected readonly currentRoomPhoto = signal(0);
   protected readonly stayCardNavigation = signal<FacilityCardNavigation>({ overflows: false, previous: false, next: false });
@@ -269,9 +269,6 @@ export class Home {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly heroImages = viewChild.required<ElementRef<HTMLDivElement>>('heroImages');
-  private readonly experienceImages = viewChild.required<ElementRef<HTMLDivElement>>('experienceImages');
-  private readonly experienceCarousel = viewChild.required<ElementRef<HTMLElement>>('experienceCarousel');
-  private selectExperienceEntry?: (index: number, manual: boolean, focusIndicator?: boolean) => void;
   private readonly introVideo = viewChild.required<ElementRef<HTMLVideoElement>>('introVideo');
   private readonly conferenceImages = viewChild<ElementRef<HTMLElement>>('conferenceImages');
   private readonly roomImages = viewChild<ElementRef<HTMLElement>>('roomImages');
@@ -286,11 +283,6 @@ export class Home {
     });
     afterRenderEffect({
       write: (onCleanup) => onCleanup(this.observeIntroVideo(this.introVideo().nativeElement)),
-    });
-    afterRenderEffect({
-      write: (onCleanup) => onCleanup(this.observeExperienceCarousel(
-        this.experienceCarousel().nativeElement, this.experienceImages().nativeElement,
-      )),
     });
     afterRenderEffect({
       write: (onCleanup) => {
@@ -440,158 +432,18 @@ export class Home {
     };
   }
 
-  protected selectExperience(index: number): void {
-    this.selectExperienceEntry?.(index, true);
+  protected openExperience(dialog: HTMLDialogElement, index: number): void {
+    this.openDialog(dialog);
+    const body = dialog.querySelector<HTMLElement>('.dialog-body');
+    const card = dialog.querySelector<HTMLElement>('#experience-card-' + index);
+    if (!body || !card) return;
+
+    card.focus({ preventScroll: true });
+    body.scrollTop += card.getBoundingClientRect().top - body.getBoundingClientRect().top;
   }
 
   protected selectExperienceCardPhoto(experienceIndex: number, photoIndex: number): void {
     this.selectedExperienceCardPhotos.update(selection => ({ ...selection, [experienceIndex]: photoIndex }));
-  }
-
-  private observeExperienceCarousel(carousel: HTMLElement, images: HTMLElement): () => void {
-    const listeners = new AbortController();
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const slides = Array.from(images.querySelectorAll('img'));
-    const indicators = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.experience-dot'));
-    let inView = false;
-    let focused = carousel.contains(document.activeElement) && document.activeElement instanceof Element && document.activeElement.matches(':focus-visible');
-    let pressedPointer: number | undefined;
-    let gesture: { id: number; x: number; y: number; axis: 'pending' | 'horizontal' | 'vertical' } | undefined;
-    let pending = false;
-    let selectionVersion = 0;
-    let timer: number | undefined;
-
-    const syncRotation = () => {
-      window.clearTimeout(timer);
-      if (listeners.signal.aborted || !inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined || pending || this.host.querySelector('dialog[open]')) return;
-      timer = window.setTimeout(() => select(this.currentExperiencePhoto() + 1, false), experiencePhotoInterval);
-    };
-    const select = (index: number, manual: boolean, focusIndicator = false) => {
-      const next = (index + slides.length) % slides.length;
-      const version = ++selectionVersion;
-      window.clearTimeout(timer);
-      pending = true;
-      const commit = () => {
-        if (listeners.signal.aborted || version !== selectionVersion) return;
-        pending = false;
-        if (!manual && (!inView || document.hidden || reducedMotion.matches || focused || pressedPointer !== undefined || this.host.querySelector('dialog[open]'))) {
-          syncRotation();
-          return;
-        }
-        if (next !== this.currentExperiencePhoto()) {
-          this.previousExperiencePhoto.set(this.currentExperiencePhoto());
-          this.currentExperiencePhoto.set(next);
-        }
-        this.experienceAnnouncement.set(manual ? `${this.experienceEntries[next].title}. ${next + 1} of ${slides.length}.` : '');
-        if (focusIndicator) indicators[next]?.focus({ preventScroll: true });
-        syncRotation();
-      };
-      const photo = slides[next];
-      if (photo.complete && photo.naturalWidth > 0) {
-        commit();
-      } else {
-        photo.loading = 'eager';
-        void photo.decode().then(commit, () => {
-          if (listeners.signal.aborted || version !== selectionVersion) return;
-          pending = false;
-          if (manual) this.experienceAnnouncement.set('Unable to load that experience photo.');
-          syncRotation();
-        });
-      }
-    };
-    this.selectExperienceEntry = select;
-    this.host.addEventListener('close', syncRotation, { capture: true, signal: listeners.signal });
-
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
-      syncRotation();
-    }, { threshold: [0, 0.15] });
-    observer.observe(carousel);
-    reducedMotion.addEventListener('change', syncRotation, { signal: listeners.signal });
-    document.addEventListener('visibilitychange', syncRotation, { signal: listeners.signal });
-    carousel.addEventListener('focusin', (event) => {
-      focused = event.target instanceof Element && event.target.matches(':focus-visible');
-      syncRotation();
-    }, { signal: listeners.signal });
-    carousel.addEventListener('focusout', (event) => {
-      focused = event.relatedTarget instanceof Element && carousel.contains(event.relatedTarget) && event.relatedTarget.matches(':focus-visible');
-      syncRotation();
-    }, { signal: listeners.signal });
-    carousel.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || window.getSelection()?.toString()) return;
-      const target = event.target;
-      if (!(target instanceof HTMLElement) || target.closest('input, textarea, select, [contenteditable]')) return;
-      let next: number;
-      switch (event.key) {
-        case 'ArrowLeft': next = this.currentExperiencePhoto() - 1; break;
-        case 'ArrowRight': next = this.currentExperiencePhoto() + 1; break;
-        case 'Home': next = 0; break;
-        case 'End': next = slides.length - 1; break;
-        default: return;
-      }
-      event.preventDefault();
-      select(next, true, !!target.closest('.experience-dot'));
-    }, { signal: listeners.signal });
-    carousel.addEventListener('pointerdown', (event) => {
-      focused = false;
-      if (!event.isPrimary) {
-        gesture = undefined;
-        pressedPointer = undefined;
-        syncRotation();
-        return;
-      }
-      pressedPointer = event.pointerId;
-      syncRotation();
-      const target = event.target;
-      if (event.pointerType === 'mouse' || !(target instanceof Element) || !target.closest('[data-experience-swipe]') || target.closest('button, a, input, textarea, select') || window.getSelection()?.toString()) return;
-      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: 'pending' };
-    }, { signal: listeners.signal });
-    carousel.addEventListener('pointermove', (event) => {
-      if (!gesture || gesture.id !== event.pointerId) return;
-      if (window.getSelection()?.toString()) {
-        gesture = undefined;
-        return;
-      }
-      const dx = Math.abs(event.clientX - gesture.x);
-      const dy = Math.abs(event.clientY - gesture.y);
-      if (gesture.axis === 'pending' && Math.max(dx, dy) >= 12) {
-        if (dx > dy * 1.25) gesture.axis = 'horizontal';
-        else if (dy > dx * 1.25) gesture.axis = 'vertical';
-      }
-      if (gesture.axis === 'horizontal') {
-        if (!carousel.hasPointerCapture(event.pointerId)) carousel.setPointerCapture(event.pointerId);
-        if (event.cancelable) event.preventDefault();
-      }
-    }, { signal: listeners.signal });
-    const finishPointer = (event: PointerEvent) => {
-      if (pressedPointer !== event.pointerId) return;
-      const swipe = gesture;
-      gesture = undefined;
-      pressedPointer = undefined;
-      if (carousel.hasPointerCapture(event.pointerId)) carousel.releasePointerCapture(event.pointerId);
-      const dx = swipe ? event.clientX - swipe.x : 0;
-      const dy = swipe ? event.clientY - swipe.y : 0;
-      if (event.type === 'pointerup' && swipe?.axis === 'horizontal' && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25 && !window.getSelection()?.toString()) {
-        select(this.currentExperiencePhoto() + (dx < 0 ? 1 : -1), true);
-      } else {
-        syncRotation();
-      }
-    };
-    window.addEventListener('pointerup', finishPointer, { signal: listeners.signal });
-    window.addEventListener('pointercancel', finishPointer, { signal: listeners.signal });
-    carousel.addEventListener('lostpointercapture', (event) => {
-      // Ignore capture transfers bubbling from the original touch target.
-      if (event.target === carousel) finishPointer(event);
-    }, { signal: listeners.signal });
-
-    return () => {
-      listeners.abort();
-      observer.disconnect();
-      window.clearTimeout(timer);
-      selectionVersion += 1;
-      if (pressedPointer !== undefined && carousel.hasPointerCapture(pressedPointer)) carousel.releasePointerCapture(pressedPointer);
-      if (this.selectExperienceEntry === select) this.selectExperienceEntry = undefined;
-    };
   }
 
   private initializeBrowserBehavior(): () => void {
