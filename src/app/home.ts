@@ -1,5 +1,4 @@
 import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild, type WritableSignal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FacilityDialogs } from './facility-dialogs';
 import { StayRoomHighlights } from './stay-room-highlights';
 import { siteOrigin } from './seo';
@@ -30,7 +29,7 @@ type ExperienceEntry = {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, FacilityDialogs, StayRoomHighlights],
+  imports: [FacilityDialogs, StayRoomHighlights],
   templateUrl: './home.html',
   host: { style: 'display: block' },
 })
@@ -124,9 +123,14 @@ export class Home {
       },
       additionalPhotos: [
         {
-          src: 'assets/island-village-walk-lakeside-swing.webp',
+          src: 'assets/island-village-walk-lakeside-swing-retouched.webp',
           alt: 'A wooden swing beneath coconut palms with the lake visible beyond',
-          width: 1600, height: 1200, position: '55% 65%', caption: 'Wooden swing by the lake',
+          width: 1448, height: 1086, position: '55% 65%', caption: 'Wooden swing by the lake',
+        },
+        {
+          src: 'assets/island-village-walk-lakeside-hammock.webp',
+          alt: 'A rope hammock beneath coconut palms with the lake behind it',
+          width: 1448, height: 1086, position: '50% 65%', caption: 'Hammock by the lake',
         },
       ],
     },
@@ -155,6 +159,11 @@ export class Home {
           alt: 'Two children riding the playground swings in the retreat garden',
           width: 1504, height: 1004, caption: 'Playground swings', enhanceContrast: true,
         },
+        {
+          src: 'assets/playground-basketball-hoop.webp',
+          alt: 'An outdoor basketball hoop above red paving and palms in the play area',
+          width: 1050, height: 1400, position: '55% 32%', caption: 'Outdoor basketball hoop',
+        },
       ],
     },
     {
@@ -168,9 +177,19 @@ export class Home {
       },
       additionalPhotos: [
         {
+          src: 'assets/nature-birds-in-lakeside-pond.webp',
+          alt: 'Two birds swimming in a blue-rimmed pond beneath coconut palms beside the lake',
+          width: 1050, height: 1400, position: '50% 65%', caption: 'Birds swimming in the pond',
+        },
+        {
           src: 'assets/pets-collection-emu-at-gate.webp',
           alt: 'Emu looking out from behind a blue enclosure gate',
           width: 1600, height: 1200, position: '50% 80%', caption: 'Emu at the enclosure gate',
+        },
+        {
+          src: 'assets/nature-geese-by-lakeside-pond.webp',
+          alt: 'Geese on the gravel beside the blue-rimmed lakeside pond',
+          width: 1448, height: 1086, position: '50% 75%', caption: 'Geese by the lakeside pond',
         },
         {
           src: 'assets/pets-collection-emu-by-fence.webp',

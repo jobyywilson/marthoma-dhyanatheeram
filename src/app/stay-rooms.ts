@@ -64,6 +64,8 @@ export const stayRoomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] 
     photos: [
       { src: 'assets/deluxe-room-1.jpg', alt: 'Deluxe room with a double bed, air conditioning, curtained window and wall-mounted TV', caption: 'Deluxe room' },
       { src: 'assets/deluxe-room-2.jpg', alt: 'TV, wardrobe and desk in the Deluxe room', caption: 'TV, wardrobe & desk' },
+      { src: 'assets/deluxe-room-bed-and-desk.webp', alt: 'White-linen bed opposite a wall-mounted TV and desk', caption: 'Bed and desk' },
+      { src: 'assets/deluxe-room-balcony-seating.webp', alt: 'Chair on a tiled balcony overlooking palms and a red roof', caption: 'Balcony seating' },
     ],
   },
   {
@@ -80,6 +82,7 @@ export const stayRoomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] 
       { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
       { src: 'assets/guest-lounge.jpg', alt: 'Premium Suite guest lounge with cushioned wooden chairs, a large table and curtained windows', caption: 'Guest lounge' },
       { src: 'assets/guest-lounge-table.webp', alt: 'Cushioned wooden chairs around a glass-topped table in the Premium Suite guest lounge', caption: 'Guest lounge seating' },
+      { src: 'assets/premium-suite-bathroom-detail.webp', alt: 'Tiled bathroom with a washbasin, toilet and shower fittings', caption: 'Bathroom details' },
     ],
   },
   {
@@ -88,7 +91,11 @@ export const stayRoomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] 
     amenities: [],
     features: [...privateRoomFeatures.filter(feature => feature !== 'Lake-facing views'), 'Wide view of the lake'],
     facilities: privateRoomFacilities,
-    photos: [{ src: 'assets/super-deluxe-room.jpg', alt: 'Super Deluxe Room with a white-linen bed, wooden headboard and tea and coffee facilities', caption: 'Super Deluxe Room' }],
+    photos: [
+      { src: 'assets/super-deluxe-room.jpg', alt: 'Super Deluxe Room with a white-linen bed, wooden headboard and tea and coffee facilities', caption: 'Super Deluxe Room' },
+      { src: 'assets/super-deluxe-room-wide-view.webp', alt: 'Bed and wooden desk beside a curtained balcony door', caption: 'Bedroom and balcony door' },
+      { src: 'assets/super-deluxe-room-bed-detail.webp', alt: 'Wooden headboard, white linens and bedside tea tray', caption: 'Bed and bedside details' },
+    ],
   },
   {
     name: 'Dormitory', climate: 'AC & non-AC options',
@@ -103,7 +110,11 @@ export const stayRoomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] 
 
 export const royalFamilySuite: StayRoomDetails & FacilityPhotoGallery = {
   name: 'Royal Family Suite',
-  photos: [{ src: 'assets/royal-family-suite.jpg', alt: 'Royal Family Suite with a bed, wardrobe with mirror, desk and wall-mounted television', caption: 'Royal Family Suite' }],
+  photos: [
+    { src: 'assets/royal-family-suite.jpg', alt: 'Royal Family Suite with a bed, wardrobe with mirror, desk and wall-mounted television', caption: 'Royal Family Suite' },
+    { src: 'assets/royal-family-suite-wardrobe.webp', alt: 'Open wardrobe with hangers, shelves and a drawer beside the desk', caption: 'Wardrobe storage' },
+    { src: 'assets/royal-family-suite-tv-and-desk.webp', alt: 'Wall-mounted television above a wooden desk with a cane-backed chair', caption: 'TV and desk' },
+  ],
   description: 'A two-room family suite for four guests, with two extra beds available.',
   amenities: ['Sleeps 4 guests', '2 extra beds available'],
   features: ['Two rooms', ...privateRoomFeatures],

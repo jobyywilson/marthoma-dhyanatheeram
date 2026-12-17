@@ -116,7 +116,7 @@
               <article class="facility-card" aria-labelledby="royal-family-suite-title">
                 <figure class="facility-card-photo room-type-photo">
                   <img [src]="royalFamilySuite.photos[0].src" [alt]="royalFamilySuite.photos[0].alt" loading="lazy" width="1920" height="1281">
-                  <button class="restaurant-view-inside" type="button" aria-label="View Royal Family Suite photo" title="View room photo" aria-haspopup="dialog" (click)="facilityDialogs.openGallery(royalFamilySuite)">
+                  <button class="restaurant-view-inside" type="button" aria-label="View Royal Family Suite photos" [title]="'View room (' + royalFamilySuite.photos.length + ' photos)'" aria-haspopup="dialog" (click)="facilityDialogs.openGallery(royalFamilySuite)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 13l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
                   </button>
                 </figure>
@@ -142,7 +142,6 @@
           }
         </div>
       </div>
-      <a class="facility-card-booking" routerLink="/accommodation">View all accommodation <span aria-hidden="true">&#8594;</span></a>
     </section>
 
     <section class="facilities-section facilities-section-mint section" id="facilities-gather" aria-labelledby="facilities-gather-title">
