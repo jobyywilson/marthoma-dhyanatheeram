@@ -45,6 +45,17 @@ export type FacilityPhotoGallery = {
 
 export const stayRoomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] = [
   {
+    name: 'Lake House Cottage', view: 'Lakeside setting',
+    description: 'A cottage beside Ashtamudi Lake with a waterfront path just outside.',
+    amenities: [],
+    features: privateRoomFeatures,
+    facilities: privateRoomFacilities.filter(facility => facility !== 'Lift access' && facility !== 'Telephone'),
+    photos: [
+      { src: 'assets/lake-house-cottage.webp', alt: 'Lake House Cottage beside the waterfront path and Ashtamudi Lake', caption: 'Lake House Cottage by the water' },
+      { src: 'assets/lake-house-cottage-exterior.webp', alt: 'Closer view of the cottage exterior, with palms and the lake beyond', caption: 'Cottage exterior' },
+    ],
+  },
+  {
     name: 'Deluxe Rooms', climate: 'AC', bed: 'Queen bed', floor: 'First floor',
     description: 'An air-conditioned room on the first floor with a queen bed and a private balcony.',
     amenities: [],

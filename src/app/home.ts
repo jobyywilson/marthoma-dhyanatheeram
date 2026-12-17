@@ -26,7 +26,6 @@ type ExperienceEntry = {
   summary?: string;
   details: readonly string[];
   photo: ExperiencePhoto & { location: string };
-  cardPhoto?: ExperiencePhoto;
   additionalPhotos?: readonly ExperiencePhoto[];
 };
 
@@ -73,7 +72,7 @@ export class Home {
     this.currentRestaurantPhoto.update(index => (index + direction + this.restaurantPhotos.length) % this.restaurantPhotos.length);
   }
 
-  protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, Thiruvananthapuram - Kollam Diocese nestled in the serene Perungalam Island in Munroe Island, Kollam. Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
+  protected readonly aboutIntroduction = 'Welcome to Mar Thoma Dhyanatheeram, Thiruvananthapuram - Kollam Diocese. Nestled on the serene Perungalam Island of Munroe Island, Kollam, Mar Thoma Dhyanatheeram is the only lakeside meditation centre of the Mar Thoma Syrian Church.';
   protected readonly experienceEntries: readonly ExperienceEntry[] = [
     {
       title: 'Explore Ashtamudi Lake',
@@ -99,49 +98,6 @@ export class Home {
       ],
     },
     {
-      title: 'Retreat Grounds',
-      details: ['The landscaped entrance to Mar Thoma Dhyanatheeram.'],
-      photo: {
-        src: 'assets/dhyanatheeram-front-daylight.webp',
-        alt: 'Daytime view of the retreat entrance with red steps, white columns and palm trees',
-        width: 1920, height: 1282,
-        location: 'Perungalam', caption: 'Dhyanatheeram in daylight',
-      },
-      cardPhoto: {
-        src: 'assets/dhyanatheeram-building-enhanced-optimized.webp',
-        alt: 'Daytime view of the retreat building from the courtyard and fountain',
-        width: 978, height: 1608, caption: 'Dhyanatheeram in daylight',
-      },
-    },
-    {
-      title: 'Breathtaking Surroundings',
-      summary: 'Step out to calm waters, lush greenery and the beauty of nature.',
-      details: ['Explore the Boat Heritage Gallery and landscaped gardens, with paved walking paths around the grounds.'],
-      photo: {
-        src: 'assets/ashtamudi-waterfront.webp',
-        alt: 'Coconut palms and flowering gardens reflected in the calm waters of Ashtamudi Lake',
-        width: 1600, height: 1063,
-        location: 'Perungalam', caption: 'Ashtamudi waterfront',
-      },
-      additionalPhotos: [
-        {
-          src: 'assets/ashtamudi-canoe-and-flowers.webp',
-          alt: 'A canoe on Ashtamudi Lake framed by pink flowers',
-          width: 1504, height: 1004, caption: 'A quiet moment on Ashtamudi Lake',
-        },
-      ],
-    },
-    {
-      title: 'Pets Collection',
-      details: ['Discover the animal collection within the retreat grounds.'],
-      photo: {
-        src: 'assets/pets-collection-optimized.webp',
-        alt: 'Emu in a fenced enclosure shaded by coconut palms at Dhyanatheeram',
-        width: 1536, height: 1024, position: '65% 50%',
-        location: 'Perungalam', caption: 'Pets collection',
-      },
-    },
-    {
       title: 'Munroe Island Boat Cruise',
       details: ['Explore Munroe Island’s backwaters on a boat cruise, including mangrove exploration.'],
       photo: {
@@ -159,23 +115,6 @@ export class Home {
       ],
     },
     {
-      title: 'Prayer & Reflection Spaces',
-      details: ['Peaceful environment for spiritual renewal'],
-      photo: {
-        src: 'assets/prayer-reflection-spaces-optimized.webp',
-        alt: 'Red steps beneath trees beside a mural of praying hands',
-        width: 937, height: 1679, position: '50% 35%',
-        location: 'Perungalam', caption: 'Prayer steps',
-      },
-      additionalPhotos: [
-        {
-          src: 'assets/steps-to-prayer-garden.webp',
-          alt: 'Red garden steps beside a scripture plaque and white flowers',
-          width: 1504, height: 1004, caption: 'Steps to the prayer garden',
-        },
-      ],
-    },
-    {
       title: 'Island Village Walk',
       details: ['Enjoy walks through the island villages of Munroe Island.'],
       photo: {
@@ -183,16 +122,6 @@ export class Home {
         alt: 'Paved walking paths among palm trees and lawns in the retreat gardens',
         width: 1600, height: 1063,
         location: 'Perungalam', caption: 'Retreat walking paths',
-      },
-    },
-    {
-      title: 'Meditation Center',
-      details: ['A Meditation Center set in peaceful natural surroundings.'],
-      photo: {
-        src: 'assets/meditation-center-cross.webp',
-        alt: 'A stone cross beside a garden path and coconut palms at the Meditation Center',
-        width: 1504, height: 1004, position: '36% 50%',
-        location: 'Perungalam', caption: 'Meditation Center grounds',
       },
     },
     {
@@ -222,9 +151,101 @@ export class Home {
         },
       ],
     },
+    {
+      title: 'Live with the nature',
+      details: ['Discover the animal collection within the retreat grounds.'],
+      photo: {
+        src: 'assets/pets-collection-emu.webp',
+        alt: 'Emu beside green fencing beneath a canopy of trees at Dhyanatheeram',
+        width: 1600, height: 1200, position: '52% 75%',
+        location: 'Perungalam', caption: 'Emu under the trees',
+      },
+      additionalPhotos: [
+        {
+          src: 'assets/pets-collection-emu-at-gate.webp',
+          alt: 'Emu looking out from behind a blue enclosure gate',
+          width: 1600, height: 1200, position: '50% 80%', caption: 'Emu at the enclosure gate',
+        },
+        {
+          src: 'assets/pets-collection-emu-by-fence.webp',
+          alt: 'Emu standing beside a green fence in the shaded enclosure',
+          width: 1600, height: 1200, position: '55% 70%', caption: 'Emu beside the green fence',
+        },
+      ],
+    },
+    {
+      title: 'Meditation & Reflection Spaces',
+      details: ['Peaceful environment for spiritual renewal'],
+      photo: {
+        src: 'assets/prayer-reflection-spaces-optimized.webp',
+        alt: 'Red steps beneath trees beside a mural of praying hands',
+        width: 937, height: 1679, position: '50% 35%',
+        location: 'Perungalam', caption: 'Prayer steps',
+      },
+      additionalPhotos: [
+        {
+          src: 'assets/steps-to-prayer-garden.webp',
+          alt: 'Red garden steps beside a scripture plaque and white flowers',
+          width: 1504, height: 1004, caption: 'Steps to the prayer garden',
+        },
+      ],
+    },
+    {
+      title: 'Retreat Grounds',
+      details: [
+        'Camp, Connect and Celebrate nature.',
+        'A place dedicated for learning, fellowship and spiritual renewal',
+      ],
+      photo: {
+        src: 'assets/retreat-building-garden-view.webp',
+        alt: 'Side view of the retreat building with glass balconies and white flowers in the foreground',
+        width: 1600, height: 1200,
+        location: 'Perungalam', caption: 'Retreat building from the garden',
+      },
+      additionalPhotos: [
+        {
+          src: 'assets/dhyanatheeram-front-daylight.webp',
+          alt: 'Daytime view of the retreat entrance with red steps, white columns and palm trees',
+          width: 1920, height: 1282, caption: 'Dhyanatheeram in daylight',
+        },
+        {
+          src: 'assets/retreat-exterior-evening.webp',
+          alt: 'The illuminated retreat building framed by palms at dusk',
+          width: 1504, height: 1004, caption: 'Dhyanatheeram at dusk',
+        },
+      ],
+    },
+    {
+      title: 'Breathtaking Surroundings',
+      summary: 'Step out to calm waters, lush greenery and the beauty of nature.',
+      details: ['Explore the Boat Heritage Gallery and landscaped gardens, with paved walking paths around the grounds.'],
+      photo: {
+        src: 'assets/ashtamudi-waterfront.webp',
+        alt: 'Coconut palms and flowering gardens reflected in the calm waters of Ashtamudi Lake',
+        width: 1600, height: 1063,
+        location: 'Perungalam', caption: 'Ashtamudi waterfront',
+      },
+      additionalPhotos: [
+        {
+          src: 'assets/ashtamudi-canoe-and-flowers.webp',
+          alt: 'A canoe on Ashtamudi Lake framed by pink flowers',
+          width: 1504, height: 1004, caption: 'A quiet moment on Ashtamudi Lake',
+        },
+      ],
+    },
+    {
+      title: 'Meditation Center',
+      details: ['A Meditation Center set in peaceful natural surroundings.'],
+      photo: {
+        src: 'assets/meditation-center-cross.webp',
+        alt: 'A stone cross beside a garden path and coconut palms at the Meditation Center',
+        width: 1504, height: 1004, position: '36% 50%',
+        location: 'Perungalam', caption: 'Meditation Center grounds',
+      },
+    },
   ];
   protected readonly experienceCardPhotos: readonly (readonly ExperiencePhoto[])[] = this.experienceEntries.map(
-    entry => [entry.cardPhoto ?? entry.photo, ...(entry.additionalPhotos ?? [])],
+    entry => [entry.photo, ...(entry.additionalPhotos ?? [])],
   );
   protected readonly selectedExperienceCardPhotos = signal<Readonly<Partial<Record<number, number>>>>({});
   protected readonly dialogsReady = signal(false);

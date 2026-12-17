@@ -10,5 +10,5 @@ import { royalFamilySuite, stayRoomTypes } from './stay-rooms';
   styleUrl: './accommodation.css',
 })
 export class Accommodation {
-  protected readonly rooms = [...stayRoomTypes.slice(0, 2), royalFamilySuite, ...stayRoomTypes.slice(2)];
+  protected readonly rooms = [...stayRoomTypes.slice(0, 3), royalFamilySuite, ...stayRoomTypes.slice(3)];
 }

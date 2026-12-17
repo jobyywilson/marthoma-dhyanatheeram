@@ -133,7 +133,6 @@ button { font: inherit; }
 .intro-copy .display { font-size: clamp(2rem, min(4.8vw, 7svh), 4.5rem); }
 .intro-copy > p:not(.section-kicker) { max-width: 35rem; color: #496468; }
 .intro-copy .lead { margin: 1rem 0 .5rem; color: #496468; font-size: 1rem; line-height: 1.5; }
-.intro-short-ending { display: none; }
 .intro-link { padding: 0; border: 0; background: none; cursor: pointer; }
 .intro-video { display: block; width: 100%; height: auto; border-radius: .5rem; }
 
@@ -177,11 +176,10 @@ button { font: inherit; }
 .experience-arrows button:hover { background: rgba(255,255,255,.15); }
 .experience-actions button:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
 .info-dialog.all-experiences { box-sizing: border-box; width: 68rem; }
-.all-experiences-grid { column-count: 2; column-gap: 1.25rem; }
-.all-experiences-card { break-inside: avoid; margin-bottom: 1.25rem; overflow: hidden; border: 1px solid var(--line); border-radius: .5rem; background: #fffdfa; }
+.all-experiences-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.all-experiences-card { overflow: hidden; border: 1px solid var(--line); border-radius: .5rem; background: #fffdfa; }
 .experience-card-photo { margin: 0; }
 .experience-card-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.experience-card-photo > img[src$="/dhyanatheeram-building-enhanced-optimized.webp"] { object-fit: contain; background: #113b3f; }
 .experience-card-photo figcaption { padding: .55rem 1rem 0; color: var(--ink-2); font-size: .875rem; }
 .experience-card-thumbnails { display: flex; flex-wrap: wrap; gap: .375rem; padding: .65rem 1rem 0; }
 .experience-card-thumbnails button { width: clamp(3rem, 14vw, 5rem); min-height: 44px; padding: 2px; border: 2px solid transparent; border-radius: .42rem; background: transparent; cursor: pointer; }
@@ -192,7 +190,7 @@ button { font: inherit; }
 .experience-photo-contrast { filter: contrast(1.06) saturate(1.04); }
 .all-experiences-card h3 { margin: 0 0 .5rem; color: var(--ink-2); font-size: 1.2rem; }
 .all-experiences-card p { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.5; }
-@media (max-width: 600px) { .all-experiences-grid { column-count: 1; } }
+@media (max-width: 600px) { .all-experiences-grid { grid-template-columns: minmax(0, 1fr); } }
 .experience-extras { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid rgba(255,255,255,.18); }
 .experience-amenities { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; color: var(--mint); font-size: .875rem; line-height: 1.5; }
 .experience-amenities li { display: flex; align-items: center; gap: .6rem; min-width: 0; }
@@ -626,8 +624,6 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
 }
 
 @media (max-width: 900px) {
-  .intro-full-ending { display: none; }
-  .intro-short-ending { display: inline; }
   .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .intro-copy .display { font-size: clamp(2rem, min(6.5vw, 5.5svh), 3rem); }
   .intro-video { height: clamp(8rem, 23svh, 13rem); object-fit: contain; }
