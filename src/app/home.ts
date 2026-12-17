@@ -1,57 +1,15 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild, type WritableSignal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FacilityDialogs } from './facility-dialogs';
+import { StayRoomHighlights } from './stay-room-highlights';
 import { siteOrigin } from './seo';
+import { royalFamilySuite, stayRoomTypes, type FacilityPhotoGallery } from './stay-rooms';
 
 const photoInterval = 7000;
 const experiencePhotoInterval = 7000;
 const facilityPhotoInterval = 5000;
 
-const privateRoomFeatures = [
-  'Private balcony',
-  'Lake-facing views',
-  'Outdoor seating',
-  'Scenic surroundings',
-  'Complimentary breakfast',
-] as const;
-
-const privateRoomFacilities = [
-  'Lift access',
-  'Comfortable air-conditioned rooms',
-  'Modern attached bathrooms',
-  'LED Smart TV',
-  'Free Wi-Fi',
-  'Electric kettle',
-  'Tea and coffee-making facilities',
-  'Telephone',
-  'Charging points',
-  'Reading lights',
-  'Wardrobe',
-  'Luggage rack',
-  'Dressing table with mirror',
-  '24-hour hot and cold water',
-  'Fresh towels and toiletries',
-] as const;
-
 type FacilityCardNavigation = { overflows: boolean; previous: boolean; next: boolean };
-
-type StayRoomDetails = {
-  name: string;
-  description: string;
-  cardSummary?: string;
-  climate?: string;
-  bed?: string;
-  floor?: string;
-  view?: string;
-  variants?: readonly { name: string; capacity: number }[];
-  amenities: readonly string[];
-  features?: readonly string[];
-  facilities?: readonly string[];
-};
-
-type FacilityPhotoGallery = {
-  name: string;
-  photos: readonly { src: string; alt: string; caption: string }[];
-};
 
 type ExperiencePhoto = {
   src: string;
@@ -74,58 +32,12 @@ type ExperienceEntry = {
 
 @Component({
   selector: 'app-home',
-  imports: [NgTemplateOutlet],
+  imports: [RouterLink, FacilityDialogs, StayRoomHighlights],
   templateUrl: './home.html',
   host: { style: 'display: block' },
 })
 export class Home {
-  protected readonly roomTypes: readonly (StayRoomDetails & FacilityPhotoGallery)[] = [
-
-    {
-      name: 'Deluxe Rooms', climate: 'AC', bed: 'Queen bed', floor: 'First floor',
-      description: 'An air-conditioned room on the first floor with a queen bed and a private balcony.',
-      amenities: [],
-      features: privateRoomFeatures.filter(feature => feature !== 'Lake-facing views'),
-      facilities: privateRoomFacilities,
-      photos: [
-        { src: 'assets/deluxe-room-1.jpg', alt: 'Deluxe room with a double bed, air conditioning, curtained window and wall-mounted TV', caption: 'Deluxe room' },
-        { src: 'assets/deluxe-room-2.jpg', alt: 'TV, wardrobe and desk in the Deluxe room', caption: 'TV, wardrobe & desk' },
-      ],
-    },
-    {
-      name: 'Premium Suite', climate: 'AC', bed: 'Queen bed', view: 'Lake-view balcony',
-      cardSummary: 'An air-conditioned suite with a queen bed, guest lounge and lake-view balcony.',
-      description: 'An air-conditioned suite with a queen bed, a guest lounge, a lake-view balcony and a spacious attached bathroom.',
-      amenities: [],
-      features: [...privateRoomFeatures, 'Visiting room (guest lounge)'],
-      facilities: privateRoomFacilities,
-      photos: [
-        { src: 'assets/premium-room-1.jpg', alt: 'Premium Suite double bed with white linen, wooden headboard and kettle', caption: 'Premium Suite' },
-        { src: 'assets/premium-room-2.jpg', alt: 'Another view of the Premium Suite double bed and bedside tea and coffee facilities', caption: 'A closer look inside' },
-        { src: 'assets/premium-bathroom.jpg', alt: 'Premium Suite attached bathroom with shower fittings, toilet and washbasin', caption: 'Attached bathroom' },
-        { src: 'assets/room-balcony-lake-view.jpg', alt: 'View from the room balcony across coconut palms towards Ashtamudi Lake', caption: 'Balcony lake view' },
-        { src: 'assets/guest-lounge.jpg', alt: 'Premium Suite guest lounge with cushioned wooden chairs, a large table and curtained windows', caption: 'Guest lounge' },
-        { src: 'assets/guest-lounge-table.webp', alt: 'Cushioned wooden chairs around a glass-topped table in the Premium Suite guest lounge', caption: 'Guest lounge seating' },
-      ],
-    },
-    {
-      name: 'Super Deluxe Room', climate: 'AC', floor: 'Second floor', view: 'Wide lake view',
-      description: 'An air-conditioned room on the second floor with a wide view of the lake.',
-      amenities: [],
-      features: [...privateRoomFeatures.filter(feature => feature !== 'Lake-facing views'), 'Wide view of the lake'],
-      facilities: privateRoomFacilities,
-      photos: [{ src: 'assets/super-deluxe-room.jpg', alt: 'Super Deluxe Room with a white-linen bed, wooden headboard and tea and coffee facilities', caption: 'Super Deluxe Room' }],
-    },
-    {
-      name: 'Dormitory', climate: 'AC & non-AC options',
-      description: 'Group accommodation with AC and non-AC dormitories. Each has a wardrobe, a long mirror and two attached bathrooms.',
-      variants: [{ name: 'AC', capacity: 25 }, { name: 'Non-AC', capacity: 50 }],
-      amenities: ['Wardrobe', 'Long mirror', 'Two attached bathrooms per dormitory', 'Lift access'],
-      photos: [
-        { src: 'assets/non-ac-dormitory.jpg', alt: 'Non-AC dormitory with multiple wooden single beds, red bedding and a curtained window', caption: 'Non-AC Dormitory' },
-      ],
-    },
-  ];
+  protected readonly roomTypes = stayRoomTypes;
   protected readonly conferenceGallery: FacilityPhotoGallery = {
     name: 'Conference & Meeting Facilities',
     photos: [
@@ -140,38 +52,12 @@ export class Home {
       { src: 'assets/amphitheater-seating-at-night.webp', alt: 'View from the amphitheater stage toward the red tiered seating under trees', caption: 'View of the tiered seating' },
     ],
   };
-  protected readonly selectedFacilityGallery = signal<FacilityPhotoGallery>(this.roomTypes[0]);
-  protected readonly selectedFacilityPhoto = signal(0);
-  protected readonly royalFamilySuite: StayRoomDetails & FacilityPhotoGallery = {
-    name: 'Royal Family Suite',
-    photos: [{ src: 'assets/royal-family-suite.jpg', alt: 'Royal Family Suite with a bed, wardrobe with mirror, desk and wall-mounted television', caption: 'Royal Family Suite' }],
-    description: 'A two-room family suite for four guests, with two extra beds available.',
-    amenities: ['Sleeps 4 guests', '2 extra beds available'],
-    features: ['Two rooms', ...privateRoomFeatures],
-    facilities: privateRoomFacilities,
-  };
-  protected readonly selectedRoomDetails = signal<StayRoomDetails | null>(null);
+  protected readonly royalFamilySuite = royalFamilySuite;
 
   protected openDialog(dialog: HTMLDialogElement): void {
     dialog.showModal();
     const body = dialog.querySelector<HTMLElement>('.dialog-body');
     if (body) body.scrollTop = 0;
-  }
-
-  protected openRoomDetails(dialog: HTMLDialogElement, room: StayRoomDetails): void {
-    this.selectedRoomDetails.set(room);
-    this.openDialog(dialog);
-  }
-
-  protected openFacilityGallery(dialog: HTMLDialogElement, gallery: FacilityPhotoGallery): void {
-    this.selectedFacilityGallery.set(gallery);
-    this.selectedFacilityPhoto.set(0);
-    this.openDialog(dialog);
-  }
-
-  protected moveFacilityGalleryPhoto(direction: number): void {
-    const count = this.selectedFacilityGallery().photos.length;
-    this.selectedFacilityPhoto.update(index => (index + direction + count) % count);
   }
 
   protected readonly restaurantPhotos = [

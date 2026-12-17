@@ -1,0 +1,46 @@
+<section class="section accommodation" aria-labelledby="accommodation-title">
+  <div class="accommodation-intro">
+    <p class="section-kicker">Perungalam Island &#183; Ashtamudi Lake</p>
+    <h1 class="display" id="accommodation-title">Lakeside accommodation in Kollam</h1>
+    <p>Stay at Mar Thoma Dhyanatheeram on Perungalam Island. Choose a private room, a family suite or group accommodation by Ashtamudi Lake.</p>
+    <div class="accommodation-actions">
+      <a class="button button-primary" href="tel:+918547799080">Enquire about a stay</a>
+      <a class="text-link" routerLink="/" fragment="location">Getting here</a>
+    </div>
+  </div>
+
+  <section class="accommodation-rooms" aria-labelledby="accommodation-rooms-title">
+    <h2 class="display" id="accommodation-rooms-title">Rooms, suites and dormitories</h2>
+    <div class="accommodation-grid">
+      @for (room of rooms; track room.name; let first = $first) {
+        <article class="accommodation-card">
+          <figure class="facility-card-photo">
+            <img [src]="room.photos[0].src" [alt]="room.photos[0].alt" [attr.loading]="first ? 'eager' : 'lazy'" decoding="async">
+            <button class="restaurant-view-inside" type="button" [attr.aria-label]="'View ' + room.name + ' photos'" aria-haspopup="dialog" (click)="facilityDialogs.openGallery(room)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M7 13l4-4 4 4 2-2 4 4"/><circle cx="16.5" cy="7.5" r="1"/></svg>
+            </button>
+          </figure>
+          <div class="accommodation-card-copy">
+            <h3>{{ room.name }}</h3>
+            <p>{{ room.description }}</p>
+            <ul class="accommodation-highlights" [attr.aria-label]="room.name + ' highlights'">
+              @if (room.climate && !room.variants) { <li>{{ room.climate }}</li> }
+              @if (room.bed) { <li>{{ room.bed }}</li> }
+              @if (room.view) { <li>{{ room.view }}</li> }
+              @if (room.floor) { <li>{{ room.floor }}</li> }
+              @for (variant of room.variants ?? []; track variant.name) {
+                <li>{{ variant.name }} &#183; {{ variant.capacity }} guests</li>
+              }
+              @for (amenity of room.amenities; track amenity) {
+                <li>{{ amenity }}</li>
+              }
+            </ul>
+            <button class="text-link stay-room-more accommodation-room-details" type="button" aria-haspopup="dialog" [attr.aria-label]="'Room details for ' + room.name" (click)="facilityDialogs.openRoomDetails(room)">Room details</button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</section>
+
+<app-facility-dialogs #facilityDialogs />

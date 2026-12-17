@@ -1,12 +1,18 @@
 import { Routes } from '@angular/router';
+import { Accommodation } from './accommodation';
 import { Home } from './home';
 import { Leadership } from './leadership';
 
 export const routes: Routes = [
   {
     path: '', pathMatch: 'full', component: Home,
-    title: 'Mar Thoma Dhyanatheeram | Lakeside Spiritual Retreat, Kollam',
-    data: { canonicalPath: '/', description: 'Explore Mar Thoma Dhyanatheeram, a lakeside spiritual retreat in Perungalam, Kollam, with guest rooms, day packages and spaces for prayer and fellowship.' },
+    title: 'Lakeside Retreat & Resort in Kollam',
+    data: { canonicalPath: '/', description: 'Stay at Mar Thoma Dhyanatheeram, a lakeside retreat and public resort on Perungalam Island, Kollam. Plan a stay, a group retreat or a relaxing day by the water.' },
+  },
+  {
+    path: 'accommodation', component: Accommodation,
+    title: 'Accommodation in Kollam | Mar Thoma Dhyanatheeram',
+    data: { canonicalPath: '/accommodation/', description: 'Explore lakeside rooms, family suites and dormitories at Mar Thoma Dhyanatheeram on Perungalam Island, Kollam. Enquire about your stay.' },
   },
   {
     path: 'leadership', component: Leadership,

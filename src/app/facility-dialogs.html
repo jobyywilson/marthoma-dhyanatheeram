@@ -1,0 +1,78 @@
+<dialog class="info-dialog stay-room-details" #roomDetails aria-labelledby="stay-room-details-title">
+  <div class="dialog-header restaurant-gallery-header">
+    <h2 id="stay-room-details-title">{{ selectedRoomDetails()?.name }}</h2>
+    <form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="Close room details"><span aria-hidden="true">&#215;</span></button></form>
+  </div>
+  <div class="dialog-body">
+  @if (selectedRoomDetails(); as room) {
+    <p>{{ room.description }}</p>
+    @if (room.climate) {
+      <app-stay-room-highlights [details]="room" />
+    }
+    @if (room.features; as features) {
+      <section class="stay-room-services" aria-labelledby="stay-room-features-title">
+        <h3 id="stay-room-features-title">Room Features</h3>
+        <ul>
+          @for (feature of features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+      </section>
+    }
+    @if (room.facilities; as facilities) {
+      <section class="stay-room-services" aria-labelledby="stay-room-facilities-title">
+        <h3 id="stay-room-facilities-title">In Room Facilities</h3>
+        <ul>
+          @for (facility of facilities; track facility) {
+            <li>{{ facility }}</li>
+          }
+        </ul>
+      </section>
+    }
+    @if (room.amenities.length) {
+      <section class="stay-room-services" aria-labelledby="stay-room-services-title">
+        <h3 id="stay-room-services-title">Additional details</h3>
+        <ul>
+          @for (amenity of room.amenities; track amenity) {
+            <li>{{ amenity }}</li>
+          }
+        </ul>
+      </section>
+    }
+    <section class="stay-room-services" aria-labelledby="stay-room-policy-title">
+      <h3 id="stay-room-policy-title">Property policy</h3>
+      <ul>
+        <li>Non-alcoholic</li>
+        <li>Non-smoking</li>
+      </ul>
+    </section>
+  }
+  </div>
+</dialog>
+
+<dialog class="info-dialog restaurant-gallery" #facilityGallery [attr.aria-label]="selectedFacilityGallery() ? selectedFacilityGallery()!.name + ' photos' : null" (keydown.arrowleft)="moveFacilityGalleryPhoto(-1, selectedFacilityGallery()?.photos?.length ?? 1); $event.preventDefault()" (keydown.arrowright)="moveFacilityGalleryPhoto(1, selectedFacilityGallery()?.photos?.length ?? 1); $event.preventDefault()">
+  <div class="dialog-header restaurant-gallery-header">
+    <p class="facility-card-label">{{ selectedFacilityGallery()?.name }}</p>
+    <form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="Close photo gallery"><span aria-hidden="true">&#215;</span></button></form>
+  </div>
+  <div class="dialog-body">
+  @if (selectedFacilityGallery(); as gallery) {
+    @let photo = gallery.photos[selectedFacilityPhoto()];
+    <figure class="restaurant-gallery-photo">
+      <img [src]="photo.src" [alt]="photo.alt" width="1920" height="1281">
+      <figcaption aria-live="polite" aria-atomic="true">{{ photo.caption }} &#183; {{ selectedFacilityPhoto() + 1 }} / {{ gallery.photos.length }}</figcaption>
+    </figure>
+    <div class="restaurant-gallery-controls">
+      <button class="restaurant-gallery-arrow" type="button" aria-label="Previous photo" (click)="moveFacilityGalleryPhoto(-1, gallery.photos.length)">&#8592;</button>
+      <div class="restaurant-gallery-thumbnails" aria-label="Choose a photo">
+        @for (photo of gallery.photos; track photo.src; let index = $index) {
+          <button type="button" [attr.aria-label]="'View ' + photo.caption" [attr.aria-pressed]="selectedFacilityPhoto() === index" (click)="selectedFacilityPhoto.set(index)">
+            <img [src]="photo.src" alt="" width="120" height="80" loading="lazy">
+          </button>
+        }
+      </div>
+      <button class="restaurant-gallery-arrow" type="button" aria-label="Next photo" (click)="moveFacilityGalleryPhoto(1, gallery.photos.length)">&#8594;</button>
+    </div>
+  }
+  </div>
+</dialog>

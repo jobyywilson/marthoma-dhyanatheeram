@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 export const siteOrigin = 'https://marthomadhyanatheeram.com';
+const siteName = 'Mar Thoma Dhyanatheeram';
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -16,7 +17,7 @@ export class Seo {
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'robots', content: noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' });
     for (const [property, content] of Object.entries({
-      'og:type': 'website', 'og:site_name': 'Mar Thoma Dhyanatheeram',
+      'og:type': 'website', 'og:site_name': siteName,
       'og:locale': 'en_IN', 'og:title': title, 'og:description': description,
       'og:url': url, 'og:image': `${siteOrigin}/assets/social-preview.jpg`,
       'og:image:width': '1200', 'og:image:height': '630',
@@ -50,7 +51,7 @@ export class Seo {
       '@graph': [
         {
           '@type': ['Organization', 'Place'], '@id': `${siteOrigin}/#retreat`,
-          name: 'Mar Thoma Dhyanatheeram', url: `${siteOrigin}/`,
+          name: siteName, url: `${siteOrigin}/`,
           description: 'A lakeside spiritual retreat and meditation centre in Perungalam, Kollam, Kerala.',
           logo: `${siteOrigin}/assets/dhyanatheeram-logo-small.webp`,
           image: `${siteOrigin}/assets/social-preview.jpg`,
@@ -62,12 +63,11 @@ export class Seo {
           geo: { '@type': 'GeoCoordinates', latitude: 8.9855615, longitude: 76.5956875 },
           hasMap: 'https://www.google.com/maps/search/?api=1&query=8.9855615%2C76.5956875',
         },
-        {
+        ...(!noindex && url === `${siteOrigin}/` ? [{
           '@type': 'WebSite', '@id': `${siteOrigin}/#website`, url: `${siteOrigin}/`,
-          name: 'Mar Thoma Dhyanatheeram',
-          alternateName: ['Mar Thoma Dhyanatheeram', 'Dhyanatheeram Kollam'],
+          name: siteName,
           publisher: { '@id': `${siteOrigin}/#retreat` },
-        },
+        }] : []),
         ...noindex ? [] : [{
           '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description,
           inLanguage: 'en-IN', isPartOf: { '@id': `${siteOrigin}/#website` }, about: { '@id': `${siteOrigin}/#retreat` },

@@ -1,0 +1,102 @@
+.accommodation {
+  padding-top: calc(var(--header-clearance) + clamp(1.5rem, 4vw, 3.5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  background: #f5f0e7;
+}
+
+.accommodation-intro, .accommodation-rooms {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.accommodation-intro > p:not(.section-kicker) {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  color: #496468;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.accommodation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.accommodation-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.accommodation-rooms {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.accommodation-rooms .display {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+}
+
+.accommodation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 1.25rem;
+}
+
+.accommodation-card {
+  overflow: hidden;
+  border: 1px solid #e2d7c7;
+  border-radius: .75rem;
+  background: #fffdf8;
+}
+
+.accommodation-card figure { margin: 0; }
+
+.accommodation-card img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.accommodation-card-copy {
+  padding: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.accommodation-card h3 {
+  margin: 0;
+  color: var(--ink-2);
+  font: 400 1.9rem/1.12 var(--serif);
+}
+
+.accommodation-card p {
+  margin: .6rem 0 0;
+  color: #4c6262;
+}
+
+.accommodation-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accommodation-highlights li {
+  padding: .2rem .55rem;
+  border-radius: .25rem;
+  background: #ebf2ea;
+  color: #315653;
+  font-size: .8125rem;
+}
+
+.accommodation-room-details { margin-top: .6rem; }
+
+@media (max-width: 62rem) {
+  .accommodation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .accommodation-grid { grid-template-columns: minmax(0, 1fr); }
+}
