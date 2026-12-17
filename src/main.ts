@@ -3,5 +3,6 @@ import { SiteShell } from './app/app';
 import { appConfig } from './app/app.config';
 
 bootstrapApplication(SiteShell, appConfig).catch((error) => {
+  document.getElementById('startup-loader')?.remove();
   console.error(error);
 });
