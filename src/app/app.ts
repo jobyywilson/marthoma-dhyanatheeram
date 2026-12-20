@@ -28,7 +28,7 @@ export class SiteShell {
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
 
   constructor() {
-    afterNextRender(() => this.document.getElementById('startup-loader')?.remove());
+    afterNextRender(() => this.document.dispatchEvent(new Event('startup-rendered')));
     inject(ViewportScroller).setOffset(() => [0, (this.siteHeader()?.nativeElement.offsetHeight ?? 72) + 12]);
     const navigation = this.router.events.subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;

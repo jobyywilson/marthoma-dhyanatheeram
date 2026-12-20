@@ -500,7 +500,7 @@ export class Home {
   }
 
   private advanceHeroPhoto(slides: HTMLImageElement[]): void {
-    if (document.hidden) return;
+    if (document.hidden || document.getElementById('startup-loader')) return;
 
     const current = this.currentSlide();
     for (let offset = 1; offset < slides.length; offset += 1) {
