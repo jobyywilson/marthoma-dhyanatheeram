@@ -1,4 +1,5 @@
 import { afterRenderEffect, Component, ElementRef, inject, signal, viewChild, type WritableSignal } from '@angular/core';
+import { BookingBar } from './booking-bar';
 import { FacilityDialogs } from './facility-dialogs';
 import { StayRoomHighlights } from './stay-room-highlights';
 import { siteOrigin } from './seo';
@@ -29,7 +30,7 @@ type ExperienceEntry = {
 
 @Component({
   selector: 'app-home',
-  imports: [FacilityDialogs, StayRoomHighlights],
+  imports: [BookingBar, FacilityDialogs, StayRoomHighlights],
   templateUrl: './home.html',
   host: { style: 'display: block' },
 })

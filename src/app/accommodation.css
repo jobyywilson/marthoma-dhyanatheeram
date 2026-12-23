@@ -100,3 +100,7 @@
 @media (max-width: 40rem) {
   .accommodation-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.accommodation-booking { max-width: 80rem; margin: 2rem auto 0; }
+
+.accommodation-booking app-booking-bar { padding: 0; background: transparent; }

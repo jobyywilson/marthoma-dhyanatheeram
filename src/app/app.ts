@@ -14,6 +14,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 })
 export class SiteShell {
   protected readonly scrolled = signal(false);
+  protected readonly whatsappVisible = signal(false);
   protected readonly interiorPage = signal(false);
   protected readonly inaugurationPage = signal(false);
   protected readonly inaugurationArrival = signal(false);
@@ -47,13 +48,17 @@ export class SiteShell {
     afterRenderEffect({
       write: (onCleanup) => {
         this.siteHeader();
+        const interiorPage = this.interiorPage();
         const listeners = new AbortController();
         const syncHeader = () => {
           this.scrolled.set(window.scrollY > 36);
+          const hero = this.document.getElementById('home');
+          this.whatsappVisible.set(interiorPage || !!hero && hero.getBoundingClientRect().bottom < window.innerHeight);
         };
         syncHeader();
         this.year.set(new Date().getFullYear());
         window.addEventListener('scroll', syncHeader, { passive: true, signal: listeners.signal });
+        window.addEventListener('resize', syncHeader, { passive: true, signal: listeners.signal });
         onCleanup(() => listeners.abort());
       },
     });

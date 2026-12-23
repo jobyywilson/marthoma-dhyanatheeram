@@ -1,0 +1,76 @@
+<form class="booking-bar" action="https://letsbook.me/booking/marthomadhyanatheeramashtamudi" method="get" target="_blank" rel="noopener noreferrer" aria-label="Book your stay">
+  <div class="booking-dates">
+    <button class="booking-field" type="button" aria-haspopup="dialog" [attr.aria-label]="'Check-in: ' + displayDate(checkin())" (click)="openCalendar('checkin', calendar)">
+      <span>Check-in</span>
+      <span class="date-value">{{ displayDate(checkin()) }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg></span>
+    </button>
+    <input type="hidden" name="checkin" [value]="checkin()">
+    <span class="date-separator" aria-hidden="true">—</span>
+    <button class="booking-field" type="button" aria-haspopup="dialog" [attr.aria-label]="'Check-out: ' + displayDate(checkout())" (click)="openCalendar('checkout', calendar)">
+      <span>Check-out</span>
+      <span class="date-value">{{ displayDate(checkout()) }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg></span>
+    </button>
+    <input type="hidden" name="checkout" [value]="checkout()">
+  </div>
+  <details class="booking-guests">
+    <summary>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></svg>
+      <span>{{ adults() }} {{ adults() === '1' ? 'Adult' : 'Adults' }}, {{ children() }} {{ children() === '1' ? 'Child' : 'Children' }}</span>
+      <span class="booking-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="guest-options">
+      <label>Adults <input type="number" name="adults" required min="1" step="1" [value]="adults()" (input)="adults.set($any($event.target).value)"></label>
+      <label>Children <input type="number" name="children" required min="0" step="1" [value]="children()" (input)="children.set($any($event.target).value)"></label>
+      <button type="button" class="guest-done" (click)="$any($event.target).closest('details').open = false">Done</button>
+    </div>
+  </details>
+  <button class="booking-submit" type="submit" aria-label="Book Now (opens in a new tab)">Book Now <span aria-hidden="true">↗</span></button>
+  <p class="booking-note">Check availability &amp; book on LetsBook <span aria-hidden="true">↗</span></p>
+</form>
+
+<dialog #calendar class="calendar-dialog" aria-label="Choose your stay dates">
+  <div class="calendar-top">
+    <div>
+      <p class="calendar-kicker">Your island stay</p>
+      <h2>Choose your dates</h2>
+    </div>
+    <button type="button" class="calendar-icon" aria-label="Close calendar" (click)="calendar.close()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="calendar-range-fields">
+    <button type="button" [class.active]="choosing() === 'checkin'" [attr.aria-pressed]="choosing() === 'checkin'" (click)="choosing.set('checkin')">
+      <span>Check-in</span><strong>{{ displayDate(draftCheckin()) }}</strong>
+    </button>
+    <span class="range-arrow" aria-hidden="true">→</span>
+    <button type="button" [class.active]="choosing() === 'checkout'" [attr.aria-pressed]="choosing() === 'checkout'" (click)="choosing.set('checkout')">
+      <span>Check-out</span><strong>{{ draftCheckout() ? displayDate(draftCheckout()!) : 'Select date' }}</strong>
+    </button>
+  </div>
+  <div class="calendar-navigation">
+    <button type="button" class="calendar-icon" aria-label="Previous month" [disabled]="!canGoBack()" (click)="changeMonth(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+    <p aria-live="polite">{{ choosing() === 'checkin' ? 'Select your check-in date' : 'Now select your check-out date' }}</p>
+    <button type="button" class="calendar-icon" aria-label="Next month" (click)="changeMonth(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="calendar-months" (mouseleave)="hoveredDate.set(null)">
+    @for (month of months(); track month.value) {
+      <div class="calendar-month-panel">
+        <h3 class="calendar-month-label" aria-live="polite">{{ month.label }}</h3>
+        <div class="calendar-weekdays" aria-hidden="true">
+          @for (day of weekdays; track $index) { <span>{{ day }}</span> }
+        </div>
+        <div class="calendar-days" role="group" [attr.aria-label]="month.label" (keydown)="moveDay($event, calendar)">
+          @for (day of month.days; track day.value) {
+            @if (day.outside) {
+              <span aria-hidden="true"></span>
+            } @else {
+              <button class="calendar-day" type="button" [disabled]="day.disabled" [class.selected]="day.value === draftCheckin() || day.value === draftCheckout()" [class.range-start]="day.value === draftCheckin()" [class.range-end]="day.value === draftCheckout()" [class.in-range]="day.value > draftCheckin() && rangeEnd() !== null && day.value < rangeEnd()!" [class.today]="day.value === today()" [attr.aria-label]="day.label + (day.value === draftCheckin() ? ', check-in' : day.value === draftCheckout() ? ', check-out' : '')" [attr.aria-pressed]="day.value === draftCheckin() || day.value === draftCheckout()" [attr.aria-current]="day.value === today() ? 'date' : null" (mouseenter)="previewDate(day.value)" (focus)="previewDate(day.value)" (click)="chooseDate(day.value)">{{ day.number }}</button>
+            }
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <div class="calendar-footer">
+    <p aria-live="polite">{{ nights() ? nights() + (nights() === 1 ? ' night selected' : ' nights selected') : 'Choose a check-out date' }}</p>
+    <button class="calendar-apply" type="button" [disabled]="!draftCheckout()" (click)="applyDates(calendar)">Apply dates <span aria-hidden="true">↗</span></button>
+  </div>
+</dialog>

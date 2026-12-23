@@ -110,7 +110,7 @@ button { font: inherit; }
 .hero-image.is-previous, .hero-image.is-current { opacity: 1; }
 .hero-image.is-current { z-index: 1; transition: opacity 1s ease; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,34,38,.68), transparent 27%), linear-gradient(90deg, rgba(4,34,38,.76), rgba(4,34,38,.55) 38%, transparent 77%), linear-gradient(0deg, rgba(4,34,38,.48), transparent 44%); }
-.hero-content { position: relative; z-index: 2; width: min(900px, 74vw); padding: 10rem clamp(1.4rem, 7vw, 8rem) 8rem; text-shadow: 0 2px 24px rgba(2,24,28,.28); }
+.hero-content { position: relative; z-index: 2; width: 100%; padding: 10rem clamp(1.4rem, 7vw, 8rem) 8rem; text-shadow: 0 2px 24px rgba(2,24,28,.28); }
 .hero h1 { margin: 0; max-width: 800px; font: 400 clamp(3.5rem, 6.6vw, 7.25rem)/.9 var(--serif); letter-spacing: -.045em; text-wrap: balance; }
 .hero h1 em { display: block; color: #bde9df; font-style: italic; }
 .hero-copy { max-width: 610px; margin: 2.2rem 0 0; color: rgba(255,255,255,.83); font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.65; }
@@ -654,7 +654,7 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
   .menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-  .hero-content { width: 100%; padding-bottom: 7rem; }
+  .hero-content { width: 100%; padding-bottom: 3rem; }
   .project-cards { grid-template-columns: 1fr 1fr; }
   .project-card-feature { grid-column: 1 / -1; }
   body.menu-open { overflow: hidden; }
@@ -710,7 +710,7 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
   .hero-image-lakeside { object-position: 72% bottom; }
   .hero-shade { background: linear-gradient(180deg, rgba(4,34,38,.55), transparent 23%), linear-gradient(0deg, rgba(4,34,38,.92), rgba(4,34,38,.62) 49%, transparent 85%); }
   .hero-content { text-shadow: 0 2px 16px rgba(2,24,28,.72), 0 1px 2px rgba(2,24,28,.85); }
-  .hero-content { padding: 9rem 1.25rem 6rem; }
+  .hero-content { padding: 9rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 5.1rem); }
   .hero-copy { max-width: 92%; }
   .scroll-cue { display: none; }
@@ -764,4 +764,8 @@ button.arrival-link { padding: 0; border: 0; background: transparent; font-famil
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal.visible { animation: none; }
   .floating-whatsapp::before { animation: none; box-shadow: none; }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero .scroll-cue { display: none; }
 }
